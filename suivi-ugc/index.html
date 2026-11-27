@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lindsey Créative Studio · Mon suivi UGC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   COULEURS : pour changer l'apparence, modifie uniquement les valeurs
+   ci-dessous (le code couleur commence par #). Rien d'autre à toucher.
+   ===================================================================== */
+:root{
+  /* Fonds */
+  --fond-page:#FFF6F9;          /* fond général de la page */
+  --fond-carte:#FFFFFF;         /* fond des blocs blancs */
+  --rose-pale:#FDE9F0;          /* rose très pâle (zones douces) */
+  --rose-doux:#F7C9DB;          /* rose doux (décorations, bordures actives) */
+
+  /* Boutons principaux et accents */
+  --rose-principal:#C23F73;     /* couleur des gros boutons */
+  --rose-principal-fonce:#A32F5E; /* couleur des boutons au survol */
+  --texte-sur-rose:#FFFFFF;     /* texte écrit sur les boutons roses */
+
+  /* Textes et bordures */
+  --texte:#3B2832;              /* texte principal */
+  --texte-doux:#745F69;         /* texte secondaire */
+  --bordure:#F2D6E2;            /* contours des blocs */
+
+  /* Argent, alertes */
+  --vert:#17734A;               /* argent / rémunéré */
+  --vert-fond:#E0F5EA;
+  --rouge:#CF2438;              /* retard / à relancer */
+  --rouge-fond:#FDE6E9;
+  --orange:#9A5206;             /* attention / cadeau */
+  --orange-fond:#FFF0DC;
+
+  /* Couleurs des statuts : fond puis texte */
+  --st-a-trier-fond:#ECE7EA;          --st-a-trier-texte:#53444C;
+  --st-demande-envoyee-fond:#DCEBFB;  --st-demande-envoyee-texte:#1F4E85;
+  --st-sans-reponse-fond:#FFE9C9;     --st-sans-reponse-texte:#86500A;
+  --st-relancee-fond:#FFD9D0;         --st-relancee-texte:#8C3320;
+  --st-en-discussion-fond:#E6DDFB;    --st-en-discussion-texte:#4B3496;
+  --st-validee-fond:#D5F1E4;          --st-validee-texte:#17694A;
+  --st-en-production-fond:#CDEFF2;    --st-en-production-texte:#136571;
+  --st-livree-fond:#DDF0C4;           --st-livree-texte:#3C6A14;
+  --st-payee-fond:#BEEBCB;            --st-payee-texte:#0F5A2C;
+  --st-refusee-fond:#F6D3D8;          --st-refusee-texte:#8A1F31;
+  --st-abandonnee-fond:#E2E2E2;       --st-abandonnee-texte:#555555;
+
+  /* Arrondis et ombre */
+  --rayon:16px;
+  --ombre:0 4px 18px rgba(194,63,115,.10);
+}
+
+/* ============================ BASE ============================ */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond-page);color:var(--texte);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;padding-bottom:70px}
+body.modal-ouvert{overflow:hidden}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+h2{font-size:1.35rem}
+h3{font-size:1.12rem}
+p{margin:0 0 .6em}
+a{color:var(--rose-principal-fonce)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose-principal);outline-offset:2px}
+.conteneur{max-width:1180px;margin:0 auto;padding:0 16px}
+.petit{font-size:.88rem;color:var(--texte-doux)}
+.gras{font-weight:700}
+
+/* ============================ ENTÊTE ============================ */
+.entete{background:var(--fond-carte);border-bottom:2px solid var(--bordure);box-shadow:var(--ombre)}
+.entete-haut{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:10px}
+.marque{display:flex;align-items:center;gap:12px}
+.logo{font-size:2rem;background:var(--rose-pale);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.marque h1{font-size:1.3rem;color:var(--rose-principal-fonce)}
+.marque p{margin:0;font-size:.9rem;color:var(--texte-doux)}
+.badge-relances{border:none;cursor:pointer;background:var(--rouge);color:#fff;font-weight:800;font-size:1.15rem;padding:12px 22px;border-radius:999px;min-height:52px;animation:clignote 2.4s ease-in-out infinite;box-shadow:0 4px 14px rgba(207,36,56,.35)}
+@keyframes clignote{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.62;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.badge-relances{animation:none}}
+.onglets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:12px}
+.onglet{border:2px solid var(--bordure);background:var(--fond-carte);border-radius:14px;min-height:54px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--texte)}
+.onglet:hover{background:var(--rose-pale)}
+.onglet[aria-selected="true"]{background:var(--rose-principal);border-color:var(--rose-principal);color:var(--texte-sur-rose)}
+@media (max-width:640px){
+  .onglet{flex-direction:column;gap:2px;font-size:.78rem;padding:6px 2px;min-height:62px;line-height:1.15;text-align:center}
+  .onglet .ico{font-size:1.4rem}
+  .badge-relances{width:100%;font-size:1.05rem}
+}
+
+/* ============================ BANDEAUX ============================ */
+.bandeau{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-radius:var(--rayon);padding:12px 16px;margin-top:14px;background:var(--rose-pale);border:2px solid var(--rose-doux)}
+.bandeau.alerte{background:var(--orange-fond);border-color:#F1C48A}
+.bandeau.exemple{background:#EEF4FF;border-color:#BCD1F5}
+.bandeau .texte{flex:1 1 260px}
+.bandeau .actions{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){.bandeau{padding:10px 12px;font-size:.92rem;gap:8px}.bandeau .actions{width:100%}.bandeau .actions .btn{flex:1 1 140px;min-height:46px;padding:8px 10px;font-size:.92rem}}
+
+/* ============================ BOUTONS ============================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--rose-principal);background:var(--fond-carte);color:var(--rose-principal-fonce);font-weight:700;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2}
+.btn:hover{background:var(--rose-pale)}
+.btn-principal{background:var(--rose-principal);color:var(--texte-sur-rose)}
+.btn-principal:hover{background:var(--rose-principal-fonce)}
+.btn-gros{min-height:58px;font-size:1.12rem;padding:12px 26px}
+.btn-petit{min-height:44px;padding:6px 14px;font-size:.92rem;border-radius:12px}
+.btn-vert{border-color:var(--vert);color:var(--vert)}
+.btn-vert:hover{background:var(--vert-fond)}
+.btn-danger{border-color:var(--rouge);color:var(--rouge)}
+.btn-danger:hover{background:var(--rouge-fond)}
+.btn-danger-plein{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.btn-danger-plein:hover{background:#A91B2C}
+.btn-actif,.btn-actif:hover{background:var(--rose-principal);color:var(--texte-sur-rose)}
+.groupe-btn{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ============================ CARTES ============================ */
+main{padding-top:6px}
+.aide{background:var(--fond-carte);border:2px dashed var(--rose-doux);border-radius:var(--rayon);padding:12px 16px;margin:16px 0;color:var(--texte-doux)}
+.carte{background:var(--fond-carte);border:2px solid var(--bordure);border-radius:var(--rayon);padding:18px;margin-bottom:18px;box-shadow:var(--ombre)}
+.carte-titre{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.carte-relance{border-color:var(--rose-doux);background:linear-gradient(180deg,#fff,var(--rose-pale))}
+.grille{display:grid;gap:12px}
+.grille-compteurs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grille-montants{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.compteur{border:2px solid transparent;border-radius:14px;padding:12px;text-align:left;cursor:pointer;display:block;width:100%}
+.compteur .nb{font-size:2rem;font-weight:800;line-height:1.1}
+.compteur .lib{font-size:.95rem;font-weight:600}
+.montant{border-radius:14px;padding:14px;background:var(--rose-pale);border:2px solid var(--bordure)}
+.montant .val{font-size:1.7rem;font-weight:800;color:var(--rose-principal-fonce)}
+.montant.vert{background:var(--vert-fond);border-color:#B6E2CC}.montant.vert .val{color:var(--vert)}
+.montant.orange{background:var(--orange-fond);border-color:#F1C48A}.montant.orange .val{color:var(--orange)}
+.vide{text-align:center;color:var(--texte-doux);padding:18px 8px}
+
+/* Lignes (relances, échéances, listes) */
+.ligne{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--fond-carte);border:2px solid var(--bordure);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ligne.rouge{border-color:#F0A6B0;background:var(--rouge-fond)}
+.ligne .infos{flex:1 1 240px;min-width:0}
+.ligne .infos strong{font-size:1.05rem}
+.ligne .boutons{display:flex;gap:8px;flex-wrap:wrap}
+.gmail-zone{background:var(--fond-carte);border:2px solid var(--rose-doux);border-radius:14px;padding:14px;margin-bottom:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.gmail-zone p{margin:0;flex:1 1 220px;color:var(--texte-doux)}
+.reglage-jours{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.reglage-jours input[type=number]{width:84px}
+.reglage-jours label{display:inline;margin:0}
+.reglage-jours select{width:auto}
+
+/* ============================ FORMULAIRES ============================ */
+input[type=text],input[type=number],input[type=date],input[type=url],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--bordure);border-radius:12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rose-principal)}
+label{display:block;font-weight:700;margin-bottom:4px}
+.champ{margin-bottom:12px}
+.champ .petit{font-weight:400}
+.form-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}
+.form-grille .plein{grid-column:1/-1}
+@media (max-width:640px){.form-grille{grid-template-columns:1fr}}
+.form-titre{margin:14px 0 8px;padding-top:10px;border-top:2px solid var(--bordure);color:var(--rose-principal-fonce)}
+.case{display:flex;align-items:center;gap:12px;font-weight:600;margin:0;padding:8px 10px;border-radius:12px;cursor:pointer}
+.case:hover{background:var(--rose-pale)}
+.case input{width:24px;height:24px;accent-color:var(--rose-principal);flex:0 0 auto}
+.barre-outils{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filtres{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filtres .recherche{flex:2 1 260px}
+.filtres select{flex:1 1 170px;width:auto}
+
+/* ============================ PASTILLES ET STATUTS ============================ */
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:.88rem;white-space:nowrap}
+.sel-statut{font-weight:700;border-radius:999px;min-height:44px;padding:6px 12px;border:2px solid transparent;cursor:pointer;width:auto;max-width:100%}
+[data-st="a-trier"]{background:var(--st-a-trier-fond);color:var(--st-a-trier-texte)}
+[data-st="demande-envoyee"]{background:var(--st-demande-envoyee-fond);color:var(--st-demande-envoyee-texte)}
+[data-st="sans-reponse"]{background:var(--st-sans-reponse-fond);color:var(--st-sans-reponse-texte)}
+[data-st="relancee"]{background:var(--st-relancee-fond);color:var(--st-relancee-texte)}
+[data-st="en-discussion"]{background:var(--st-en-discussion-fond);color:var(--st-en-discussion-texte)}
+[data-st="validee"]{background:var(--st-validee-fond);color:var(--st-validee-texte)}
+[data-st="en-production"]{background:var(--st-en-production-fond);color:var(--st-en-production-texte)}
+[data-st="livree"]{background:var(--st-livree-fond);color:var(--st-livree-texte)}
+[data-st="payee"]{background:var(--st-payee-fond);color:var(--st-payee-texte)}
+[data-st="refusee"]{background:var(--st-refusee-fond);color:var(--st-refusee-texte)}
+[data-st="abandonnee"]{background:var(--st-abandonnee-fond);color:var(--st-abandonnee-texte)}
+.pastille-relance{display:inline-block;background:var(--rouge);color:#fff;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-top:4px}
+.mini-ex{background:#DCE8FF;color:#25508F;font-size:.7rem;padding:1px 7px;border-radius:999px;font-weight:700;vertical-align:middle}
+.ind{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:1.2rem}
+.ind-euro{background:var(--vert);color:#fff}
+.ind-cadeau{background:var(--orange-fond);border:2px solid #F1C48A}
+.type-zone{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.type-zone .lib{font-size:.85rem;color:var(--texte-doux);font-weight:600}
+.rouge-txt{color:var(--rouge);font-weight:800}
+.orange-txt{color:var(--orange);font-weight:800}
+.vert-txt{color:var(--vert);font-weight:800}
+
+/* ============================ RÉSUMÉ COLLABS ============================ */
+.resume{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.resume .tuile{border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;border:2px solid var(--bordure);background:var(--fond-carte)}
+.resume .tuile .gros{font-size:1.5rem;font-weight:800;line-height:1.1}
+.resume .tuile.vert{background:var(--vert-fond);border-color:#B6E2CC}
+.resume .tuile.orange{background:var(--orange-fond);border-color:#F1C48A}
+@media (max-width:700px){.resume{grid-template-columns:1fr}}
+
+/* ============================ TABLEAU ============================ */
+.table-wrap{background:var(--fond-carte);border:2px solid var(--bordure);border-radius:var(--rayon);overflow:hidden}
+table.table-collabs{width:100%;border-collapse:collapse}
+.table-collabs th{background:var(--rose-pale);text-align:left;padding:10px 12px;font-size:.9rem;color:var(--rose-principal-fonce)}
+.table-collabs td{padding:10px 12px;border-top:1px solid var(--bordure);vertical-align:middle}
+.table-collabs tr.ligne-relance td{background:#FFF8F8}
+.table-collabs td.cell-marque{min-width:190px}
+.table-collabs .actions{min-width:150px}
+.table-collabs .actions .btn{margin:0 6px 6px 0}
+@media (max-width:900px){
+  .table-wrap{border:none;background:none}
+  .table-collabs thead{display:none}
+  .table-collabs,.table-collabs tbody,.table-collabs tr,.table-collabs td{display:block;width:100%}
+  .table-collabs tr{background:var(--fond-carte);border:2px solid var(--bordure);border-radius:18px;margin-bottom:14px;padding:10px 12px;box-shadow:var(--ombre)}
+  .table-collabs tr.ligne-relance{border-color:#F0A6B0}
+  .table-collabs td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border:none;text-align:right}
+  .table-collabs td::before{content:attr(data-label);font-weight:700;color:var(--texte-doux);text-align:left;flex:0 0 34%;font-size:.88rem}
+  .table-collabs td.cell-marque{display:block;text-align:left;font-size:1.1rem}
+  .table-collabs td.cell-marque::before{display:none}
+  .table-collabs td.actions{display:flex;flex-wrap:wrap;justify-content:flex-start;white-space:normal;gap:8px;padding-top:10px}
+  .table-collabs td.actions::before{display:none}
+}
+
+/* ============================ KANBAN ============================ */
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.colonne{flex:0 0 272px;background:var(--rose-pale);border:2px solid var(--bordure);border-radius:var(--rayon);padding:10px;scroll-snap-align:start;min-height:200px}
+.colonne.survol{border-color:var(--rose-principal);background:#FBD9E6}
+.colonne-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.colonne-tete .nb{background:#fff;border-radius:999px;padding:0 10px;font-weight:800;min-width:30px;text-align:center}
+@media (max-width:640px){.colonne{flex-basis:84vw}}
+.fiche{background:var(--fond-carte);border:2px solid var(--bordure);border-radius:14px;padding:10px 12px;margin-bottom:10px;cursor:grab}
+.fiche.relance{border-color:#F0A6B0}
+.fiche .titre{font-weight:800;font-size:1.03rem;word-break:break-word}
+.fiche .ligne-fiche{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.fiche .pied{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.fiche .pied .btn{min-height:44px;min-width:44px;padding:4px 10px}
+.fiche .pied .sel-statut{flex:1 1 120px}
+.progres{height:10px;background:var(--rose-pale);border-radius:999px;overflow:hidden;margin-top:8px}
+.progres>span{display:block;height:100%;background:var(--rose-principal);border-radius:999px}
+
+/* ============================ SOUS-ONGLETS ============================ */
+.sous-onglets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.sous-onglets .btn{flex:1 1 150px}
+
+/* ============================ IDÉES / LIENS ============================ */
+.grille-idees{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.idee{border:2px solid var(--bordure);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--fond-carte)}
+.idee p{white-space:pre-wrap;word-break:break-word}
+.grille-liens{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lien-carte{border:2px solid var(--bordure);border-radius:14px;padding:12px;background:var(--fond-carte)}
+.lien-carte .btn{width:100%;margin-bottom:8px}
+
+/* ============================ GESTION ============================ */
+.jauge{height:30px;background:var(--rose-pale);border-radius:999px;overflow:hidden;border:2px solid var(--bordure)}
+.jauge>span{display:block;height:100%;background:var(--vert);border-radius:999px;transition:width .4s}
+.jauge>span.attention{background:#E3A029}
+.jauge>span.danger{background:var(--rouge)}
+table.simple{width:100%;border-collapse:collapse}
+.simple th{background:var(--rose-pale);padding:9px 12px;text-align:right;color:var(--rose-principal-fonce);font-size:.9rem}
+.simple th:first-child,.simple td:first-child{text-align:left}
+.simple td{padding:9px 12px;border-top:1px solid var(--bordure);text-align:right}
+.simple tr.total td{font-weight:800;background:var(--rose-pale)}
+.simple tr.vide-mois td{color:var(--texte-doux)}
+.defile{overflow-x:auto}
+.fact-input{width:150px;min-height:44px}
+
+/* ============================ MODALE / TOASTS ============================ */
+.modal-fond{position:fixed;inset:0;background:rgba(59,40,50,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px}
+.modal{background:var(--fond-carte);border-radius:20px;padding:22px;width:100%;max-width:560px;margin:auto;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal-large{max-width:760px}
+.modal h3{margin-bottom:12px;padding-right:44px;font-size:1.25rem}
+.modal-x{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:none;background:var(--rose-pale);font-size:1.2rem;cursor:pointer;color:var(--texte)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.modal-actions .btn{flex:1 1 150px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.apercu{white-space:pre-wrap;background:var(--rose-pale);border-radius:14px;padding:14px;max-height:46vh;overflow-y:auto;border:2px solid var(--bordure)}
+#toasts{position:fixed;left:0;right:0;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:80;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;background:var(--texte);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.28);display:flex;align-items:center;gap:14px;max-width:560px}
+.toast button{background:#fff;color:var(--texte);border:none;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:40px}
+.toast.erreur{background:var(--rouge)}
+.pied-page{text-align:center;color:var(--texte-doux);font-size:.88rem;margin:26px 0}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <div class="entete-haut">
+      <div class="marque">
+        <div class="logo" aria-hidden="true">🌸</div>
+        <div><h1>Lindsey Créative Studio</h1><p>Mon suivi de créatrice UGC</p></div>
+      </div>
+      <button id="badge-relances" class="badge-relances" data-action="aller-relances" hidden></button>
+    </div>
+    <nav class="onglets" role="tablist" aria-label="Menu principal">
+      <button class="onglet" role="tab" data-action="onglet" data-tab="accueil"><span class="ico">🏠</span><span>Tableau de bord</span></button>
+      <button class="onglet" role="tab" data-action="onglet" data-tab="collabs"><span class="ico">🤝</span><span>Mes collabs</span></button>
+      <button class="onglet" role="tab" data-action="onglet" data-tab="contenus"><span class="ico">🎬</span><span>Mes contenus</span></button>
+      <button class="onglet" role="tab" data-action="onglet" data-tab="gestion"><span class="ico">💶</span><span>Ma gestion</span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="conteneur" id="bandeaux"></div>
+<main class="conteneur" id="app"></main>
+<div class="conteneur pied-page">Tes données restent dans ce navigateur, sur cet appareil. Pense à sauvegarder chaque semaine 💾</div>
+
+<div class="modal-fond" id="modal-fond" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="file-csv" accept=".csv,text/csv,text/plain" hidden>
+<input type="file" id="file-json" accept=".json,application/json" hidden>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================== CONSTANTES ===================== */
+var KEY='lindsey_creative_studio_v1';
+var URL_GMAIL='https://mail.google.com/mail/u/0/#drafts';
+var STATUTS=['À trier','Demande envoyée','Sans réponse','Relancée','En discussion','Validée','En production','Livrée','Payée','Refusée','Abandonnée'];
+var STATUTS_RELANCE=['Demande envoyée','Sans réponse','Relancée'];
+var STATUTS_FINIS=['Livrée','Payée','Refusée','Abandonnée'];
+var TYPES=['Rémunérée','Produit offert seulement','Produit offert + rémunération'];
+var ETAPES=['Idée','Script','Tournage','Montage','Envoyée au client','Modifs demandées','Validée','Publiée'];
+var MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var CHECK_BASE=[
+  ['hook','Hook des 3 premières secondes'],
+  ['vertical','Format vertical 9:16'],
+  ['soustitres','Sous-titres ajoutés'],
+  ['lumiere','Lumière et son vérifiés'],
+  ['produit','Produit bien visible'],
+  ['mentions','Mentions demandées par la marque respectées'],
+  ['export','Fichier exporté en haute qualité'],
+  ['envoye','Envoyé au client']
+];
+var CHECK_INSTA=[
+  ['partenariat','Option partenariat rémunéré cochée à la publication'],
+  ['lien','Lien placé sur la vidéo, pas dans la légende']
+];
+/* Colonnes du CSV : EXACTEMENT cet ordre (identique au Google Sheets) */
+var COLS=[
+  ['Marque','marque'],['Contact','contact'],['Où trouvée','ou'],['Date de la demande','dateDemande'],
+  ['Statut','statut'],['Type de collab','type'],['Montant (€)','montant'],['Produit reçu','produit'],
+  ['Date limite de livraison','deadline'],['Dernière relance','derniereRelance'],['Nb de relances','nbRelances'],
+  ['Facture envoyée','facture'],['Paiement reçu','paiement'],['Date du paiement','datePaiement'],
+  ['Lien du mail','lienMail'],['Notes','notes']
+];
+var CLES_DATES=['dateDemande','deadline','derniereRelance','datePaiement'];
+
+var MODELES_DEFAUT=[
+{id:'m1',titre:'1re relance douce',texte:
+"Bonjour [Prénom],\n\nJ'espère que vous allez bien ! Je me permets de revenir vers vous au sujet de notre échange concernant [Marque]. Je sais que vos journées sont bien remplies, alors je voulais simplement m'assurer que mon message ne s'était pas perdu.\n\nSi vous avez un petit instant, je serais ravie d'avoir votre retour. Et si ce n'est pas le bon moment, aucun souci, dites-le-moi simplement.\n\nBelle journée à vous,\nLindsey\nLindsey Créative Studio"},
+{id:'m2',titre:'2e relance',texte:
+"Bonjour [Prénom],\n\nJ'espère que votre semaine se passe bien ! Je reviens vers vous une petite fois de plus à propos de la collaboration avec [Marque]. J'imagine que vous avez beaucoup de choses en cours.\n\nJe reste très motivée par ce projet et je serais heureuse de vous proposer des idées de contenus. Dites-moi simplement si cela vous intéresse toujours, je m'adapte avec plaisir.\n\nMerci beaucoup pour votre temps,\nLindsey\nLindsey Créative Studio"},
+{id:'m3',titre:'Dernière relance polie',texte:
+"Bonjour [Prénom],\n\nJe me permets un dernier petit message au sujet de [Marque]. Sans retour de votre part, je comprendrai que ce n'est pas le bon moment et je ne vous solliciterai pas davantage.\n\nJe vous remercie sincèrement pour le temps accordé. Si l'envie d'une collaboration revient plus tard, ma porte reste grande ouverte. Je vous souhaite le meilleur pour la suite !\n\nBien cordialement,\nLindsey\nLindsey Créative Studio"},
+{id:'m4',titre:'Relance de paiement',texte:
+"Bonjour [Prénom],\n\nJ'espère que tout va bien de votre côté ! Je me permets de vous écrire au sujet de la facture n°[numéro de facture] concernant notre collaboration avec [Marque]. Sauf erreur de ma part, je n'ai pas encore vu le règlement arriver.\n\nIl s'agit peut-être simplement d'un oubli ou d'un délai de traitement, rien de grave ! Pourriez-vous me confirmer où en est le paiement ? Je reste à votre disposition si vous avez besoin que je vous renvoie la facture.\n\nMerci d'avance et belle journée,\nLindsey\nLindsey Créative Studio"}
+];
+
+/* ===================== OUTILS ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function norm(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();}
+function slug(s){return norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function pad(n){return String(n).padStart(2,'0');}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function aujourdhui(){return iso(new Date());}
+function plusJours(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d);}
+function dateDe(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12,0,0);}
+function ecart(a,b){return Math.round((dateDe(b)-dateDe(a))/86400000);}
+function fr(s){if(!s)return '';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function lireDate(v){
+  v=String(v==null?'':v).trim();if(!v)return '';
+  var m=v.match(/^(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{2,4})/),y,mo,d;
+  if(m){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=2000;}
+  else{m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '';y=+m[1];mo=+m[2];d=+m[3];}
+  var t=new Date(y,mo-1,d);
+  if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return '';
+  return y+'-'+pad(mo)+'-'+pad(d);
+}
+function lireMontant(v){
+  var s=String(v==null?'':v).replace(/[€\s  ]/g,'');
+  if(!s)return '';
+  if(s.indexOf(',')>-1&&s.indexOf('.')>-1){
+    if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');
+  }else s=s.replace(',','.');
+  var n=parseFloat(s.replace(/[^0-9.\-]/g,''));
+  return isNaN(n)?'':n;
+}
+var fmtMonnaie=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2});
+function eur(n){return fmtMonnaie.format(Number(n)||0);}
+function urlSure(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:'';}
+function pluriel(n,s,p){return n+' '+(n>1?(p||s+'s'):s);}
+function premierPrenom(contact){
+  var c=String(contact||'').trim();if(!c)return '';
+  if(c.indexOf('@')>-1)c=c.split('@')[0].split(/[._\-]/)[0];
+  else c=c.split(/\s+/)[0];
+  return c.charAt(0).toUpperCase()+c.slice(1);
+}
+
+/* ===================== ÉTAT ET STOCKAGE ===================== */
+var stockageOK=true;
+function defaut(){
+  return {
+    version:1,
+    collabs:[],videos:[],
+    idees:{
+      hooks:[
+        {id:uid(),texte:"Je ne pensais jamais dire ça d'un produit, mais..."},
+        {id:uid(),texte:"Stop, ne l'achète pas avant d'avoir vu cette vidéo."},
+        {id:uid(),texte:"3 raisons pour lesquelles ce produit a changé ma routine."}
+      ],
+      scripts:[
+        {id:uid(),texte:"Hook (3 s) : ma plus grosse galère du quotidien.\nLe produit en action (10 s).\nMon avis honnête et pourquoi je l'utilise (10 s).\nFin : une invitation douce à découvrir la marque."},
+        {id:uid(),texte:"Avant / après : mon quotidien sans le produit, puis avec, et ce que j'ai préféré."}
+      ],
+      formats:[
+        {id:uid(),texte:"Unboxing rapide avec réaction à chaud"},
+        {id:uid(),texte:"Une journée avec le produit (mini vlog)"},
+        {id:uid(),texte:"Test honnête sur 7 jours"}
+      ]
+    },
+    liens:[
+      {id:uid(),nom:'Mon Google Sheets de suivi',url:'https://docs.google.com/spreadsheets/d/1sp7v2KpwzDvvJoaRbhYTVvc8snFYUwCHVm-w1xXOJl0/edit'},
+      {id:uid(),nom:'Mes brouillons Gmail',url:URL_GMAIL},
+      {id:uid(),nom:'Mon portfolio',url:'https://www.lindsey-ugc.fr'},
+      {id:uid(),nom:'Canva',url:'https://www.canva.com'},
+      {id:uid(),nom:'CapCut',url:'https://www.capcut.com'}
+    ],
+    modeles:MODELES_DEFAUT.map(function(m){return {id:m.id,titre:m.titre,texte:m.texte};}),
+    reglages:{joursRelance:5,plafond:''},
+    derniereSauvegarde:null
+  };
+}
+function fusionner(brut){
+  var d=defaut(),o=brut&&typeof brut==='object'?brut:{};
+  var r=Object.assign({},d,o);
+  r.collabs=Array.isArray(o.collabs)?o.collabs:[];
+  r.videos=Array.isArray(o.videos)?o.videos:[];
+  r.idees=Object.assign({},d.idees,o.idees||{});
+  ['hooks','scripts','formats'].forEach(function(k){if(!Array.isArray(r.idees[k]))r.idees[k]=[];});
+  r.liens=Array.isArray(o.liens)?o.liens:d.liens;
+  r.modeles=d.modeles.map(function(m,i){var x=Array.isArray(o.modeles)?o.modeles[i]:null;return x&&typeof x.texte==='string'?{id:m.id,titre:m.titre,texte:x.texte}:m;});
+  r.reglages=Object.assign({},d.reglages,o.reglages||{});
+  r.collabs=r.collabs.map(completerCollab);
+  return r;
+}
+function completerCollab(c){
+  var b={id:uid(),marque:'',contact:'',ou:'',dateDemande:'',statut:'À trier',type:'Rémunérée',montant:'',produit:'',deadline:'',derniereRelance:'',nbRelances:0,facture:'Non',paiement:'Non',datePaiement:'',lienMail:'',notes:'',numFacture:'',brief:'',script:''};
+  return Object.assign(b,c);
+}
+function charger(){
+  try{var t=localStorage.getItem(KEY);if(t)return fusionner(JSON.parse(t));}catch(e){stockageOK=false;}
+  return defaut();
+}
+var S=charger();
+function sauver(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));stockageOK=true;}catch(e){stockageOK=false;}
+}
+var ui={tab:'accueil',vue:'tableau',filtre:{q:'',statut:'',type:'',marque:'',tri:'recent'},sous:'videos',annee:new Date().getFullYear(),briefId:'',msg:null,confirmCb:null,importEnAttente:null,idxModele:0};
+
+/* ===================== RÈGLES MÉTIER ===================== */
+function estPayee(c){return c.paiement==='Oui'||c.statut==='Payée';}
+function estRemuneree(c){return c.type!=='Produit offert seulement';}
+function refDate(c){var a=c.dateDemande,b=c.derniereRelance;return (b&&(!a||b>a))?b:a;}
+function joursDepuis(c){var r=refDate(c);return r?ecart(r,aujourdhui()):null;}
+function aRelancer(c){
+  if(STATUTS_RELANCE.indexOf(c.statut)<0)return false;
+  var j=joursDepuis(c);
+  return j!==null&&j>Number(S.reglages.joursRelance||5);
+}
+function listeRelances(){
+  return S.collabs.filter(aRelancer).sort(function(a,b){return joursDepuis(b)-joursDepuis(a);});
+}
+function majStatut(c,st){
+  c.statut=st;
+  if(st==='Payée'){c.paiement='Oui';if(!c.datePaiement)c.datePaiement=aujourdhui();}
+}
+function nomMarque(c){return c?c.marque:'';}
+function trouver(id){return S.collabs.filter(function(c){return c.id===id;})[0];}
+function trouverVideo(id){return S.videos.filter(function(v){return v.id===id;})[0];}
+function indexModele(c){var n=Number(c.nbRelances)||0;return n>=2?2:(n===1?1:0);}
+function remplir(texte,c){
+  var prenom=c?premierPrenom(c.contact):'',marque=c?c.marque:'',fact=c?String(c.numFacture||'').trim():'';
+  var t=String(texte);
+  t=prenom?t.replace(/\[Prénom\]/g,prenom):t.replace(/ \[Prénom\]/g,'').replace(/\[Prénom\]/g,'');
+  t=t.replace(/\[Marque\]/g,marque||'votre marque');
+  t=fact?t.replace(/\[numéro de facture\]/g,fact):t.replace(/\s?n°\s?\[numéro de facture\]/g,'').replace(/\[numéro de facture\]/g,'');
+  return t;
+}
+function calculs(){
+  var now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,r={mois:0,annee:0,attente:0,valide:0};
+  S.collabs.forEach(function(c){
+    var mt=Number(c.montant)||0;
+    if(estPayee(c)&&c.datePaiement){var p=c.datePaiement.split('-').map(Number);if(p[0]===y){r.annee+=mt;if(p[1]===m)r.mois+=mt;}}
+    if(c.statut==='Livrée'&&!estPayee(c))r.attente+=mt;
+    if(c.statut==='Validée'||c.statut==='En production')r.valide+=mt;
+  });
+  return r;
+}
+function ilYa(s){
+  var j=ecart(s,aujourdhui());
+  if(j<=0)return "aujourd'hui";
+  if(j===1)return 'hier';
+  return 'il y a '+j+' jours';
+}
+
+/* ===================== COPIER / TÉLÉCHARGER / TOAST ===================== */
+function copierTexte(texte){
+  return new Promise(function(res){
+    function secours(){
+      try{
+        var ta=document.createElement('textarea');ta.value=texte;ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);
+        ta.select();ta.setSelectionRange(0,999999);
+        var ok=document.execCommand('copy');document.body.removeChild(ta);res(ok);
+      }catch(e){res(false);}
+    }
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texte).then(function(){res(true);},secours);}
+    else secours();
+  });
+}
+function copier(texte,msgOk){
+  copierTexte(texte).then(function(ok){
+    if(ok)toast(msgOk||'Copié ! Tu peux coller le message 💌');
+    else ouvrirModal('<h3>Copie manuelle</h3><p>Ton navigateur ne me laisse pas copier tout seul. Sélectionne le texte ci-dessous puis copie-le.</p><textarea id="copie-manuelle" rows="10" readonly>'+esc(texte)+'</textarea><div class="modal-actions"><button class="btn btn-principal" data-action="fermer-modal">Fermer</button></div>');
+    var ta=$('#copie-manuelle');if(ta){ta.focus();ta.select();}
+  });
+}
+function toast(msg,opts){
+  opts=opts||{};
+  var z=$('#toasts'),t=document.createElement('div');
+  t.className='toast'+(opts.erreur?' erreur':'');
+  t.innerHTML='<span>'+esc(msg)+'</span>';
+  if(opts.action){
+    var b=document.createElement('button');b.textContent=opts.action.label;
+    b.addEventListener('click',function(){opts.action.fn();t.remove();});
+    t.appendChild(b);
+  }
+  z.appendChild(t);
+  setTimeout(function(){t.remove();},opts.action?7000:4200);
+}
+function telecharger(nom,contenu,type){
+  var blob=new Blob([contenu],{type:type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=nom;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove();},1500);
+}
+
+/* ===================== MODALE ===================== */
+function ouvrirModal(html,large){
+  var m=$('#modal');
+  m.className='modal'+(large?' modal-large':'');
+  m.innerHTML='<button class="modal-x" data-action="fermer-modal" aria-label="Fermer">✕</button>'+html;
+  $('#modal-fond').hidden=false;
+  document.body.classList.add('modal-ouvert');
+  $('#modal-fond').scrollTop=0;
+}
+function fermerModal(){
+  $('#modal-fond').hidden=true;$('#modal').innerHTML='';
+  document.body.classList.remove('modal-ouvert');
+}
+function confirmer(o,fn){
+  ui.confirmCb=fn;
+  ouvrirModal('<h3>'+esc(o.titre)+'</h3><p>'+o.texte+'</p><div class="modal-actions"><button class="btn btn-gros" data-action="fermer-modal">Non, annuler</button><button class="btn btn-gros '+(o.danger?'btn-danger-plein':'btn-principal')+'" data-action="confirmer-oui">'+esc(o.oui)+'</button></div>');
+}
+
+/* ===================== RENDU : ENTÊTE ===================== */
+function majEntete(){
+  $$('.onglet').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===ui.tab?'true':'false');});
+  var n=listeRelances().length,badge=$('#badge-relances');
+  badge.hidden=n===0;
+  if(n)badge.textContent='🔔 '+n+' '+(n>1?'relances':'relance')+' à faire';
+  var h='';
+  var d=S.derniereSauvegarde,jours=d?ecart(iso(new Date(d)),aujourdhui()):null;
+  var urgent=!d||jours>=7;
+  h+='<div class="bandeau '+(urgent?'alerte':'')+'"><div class="texte"><strong>💾 Pense à sauvegarder chaque semaine.</strong><br><span class="petit">'+(d?'Dernière sauvegarde : '+fr(iso(new Date(d)))+' ('+ilYa(iso(new Date(d)))+')':'Tu n\'as encore jamais sauvegardé.')+'</span></div><div class="actions"><button class="btn btn-principal" data-action="json-sauver">⬇️ Sauvegarder (exporter)</button><button class="btn" data-action="json-restaurer">⬆️ Restaurer</button></div></div>';
+  if(!stockageOK)h+='<div class="bandeau alerte"><div class="texte"><strong>⚠️ Ton navigateur ne peut pas enregistrer automatiquement</strong> (navigation privée ou stockage bloqué). Utilise « Sauvegarder (exporter) » avant de fermer la page.</div></div>';
+  if(S.collabs.some(function(c){return c.exemple;})||S.videos.some(function(v){return v.exemple;}))
+    h+='<div class="bandeau exemple"><div class="texte"><strong>🧪 Tu regardes des données d\'exemple.</strong> Clique, change des statuts, essaie tout ! Quand tu as compris, efface-les d\'un clic : tes vraies données ne sont pas touchées.</div><div class="actions"><button class="btn btn-principal" data-action="exemples-effacer">🧹 Effacer les exemples</button></div></div>';
+  $('#bandeaux').innerHTML=h;
+}
+
+/* ===================== RENDU : TABLEAU DE BORD ===================== */
+function ligneRelance(c){
+  var j=joursDepuis(c);
+  return '<div class="ligne rouge"><div class="infos"><strong>'+esc(c.marque)+'</strong> <span class="pill" data-st="'+slug(c.statut)+'">'+esc(c.statut)+'</span>'+(c.exemple?' <span class="mini-ex">exemple</span>':'')+
+    '<div class="petit">'+(c.contact?esc(c.contact)+' · ':'')+'dernière action '+ilYa(refDate(c))+' ('+fr(refDate(c))+') · '+pluriel(Number(c.nbRelances)||0,'relance')+' déjà faite'+((Number(c.nbRelances)||0)>1?'s':'')+'</div></div>'+
+    '<div class="boutons"><button class="btn btn-principal btn-petit" data-action="relance-copier" data-id="'+c.id+'">📋 Copier le message de relance</button>'+
+    '<button class="btn btn-vert btn-petit" data-action="relance-faite" data-id="'+c.id+'">✅ Marquer comme relancée</button>'+
+    (urlSure(c.lienMail)?'<a class="btn btn-petit" href="'+esc(urlSure(c.lienMail))+'" target="_blank" rel="noopener">✉️ Voir le mail</a>':'')+'</div></div>';
+}
+function vueAccueil(){
+  var rel=listeRelances(),cnt=function(s){return S.collabs.filter(function(c){return c.statut===s;}).length;};
+  var h='<div class="aide">💡 <strong>Ici, c\'est ton résumé du jour.</strong> En haut, les personnes à relancer. En dessous, tes chiffres et tes prochaines dates de livraison. Clique sur un compteur pour voir les collabs correspondantes.</div>';
+  if(!S.collabs.length){
+    h+='<div class="carte" style="text-align:center"><h2>Bienvenue Lindsey 🌸</h2><p style="margin-top:10px">Ton suivi est vide pour l\'instant. Tu peux commencer de trois façons :</p><div class="groupe-btn" style="justify-content:center"><button class="btn btn-principal btn-gros" data-action="nouvelle-collab">➕ Ajouter ma première collab</button><button class="btn btn-gros" data-action="csv-importer">📥 Importer mon CSV</button><button class="btn btn-gros" data-action="exemples-charger">🧪 Voir un exemple</button></div></div>';
+  }
+  h+='<section class="carte carte-relance" id="bloc-relances"><div class="carte-titre"><h2>🔔 À relancer aujourd\'hui</h2><div class="reglage-jours"><label for="jours" style="margin:0">Relancer après</label><input type="number" id="jours" min="1" max="90" value="'+esc(S.reglages.joursRelance)+'" data-change="jours" aria-label="Nombre de jours avant relance"> <span>jours sans réponse</span></div></div>';
+  h+='<div class="gmail-zone"><a class="btn btn-principal btn-gros" href="'+URL_GMAIL+'" target="_blank" rel="noopener">✉️ Ouvrir mes brouillons Gmail</a><p>Mes brouillons de relance sont préparés là</p></div>';
+  if(!rel.length)h+='<div class="vide">🎉 Rien à relancer aujourd\'hui, tu es à jour !</div>';
+  else h+=rel.map(ligneRelance).join('');
+  h+='</section>';
+  var cpt=[['À trier','À trier'],['Demande envoyée','Demandes envoyées'],['Sans réponse','Sans réponse'],['Relancée','Relancées'],['En discussion','En discussion'],['Validée','Validées'],['En production','En production'],['Livrée','Livrées'],['Payée','Payées']];
+  h+='<section class="carte"><div class="carte-titre"><h2>📊 Où en sont mes collabs</h2></div><div class="grille grille-compteurs">'+cpt.map(function(x){
+    return '<button class="compteur" data-st="'+slug(x[0])+'" data-action="filtrer-statut" data-statut="'+esc(x[0])+'"><div class="nb">'+cnt(x[0])+'</div><div class="lib">'+x[1]+'</div></button>';}).join('')+'</div></section>';
+  var k=calculs();
+  h+='<section class="carte"><div class="carte-titre"><h2>💶 Mes montants</h2></div><div class="grille grille-montants">'+
+    '<div class="montant vert"><div class="petit">Encaissé ce mois-ci</div><div class="val">'+eur(k.mois)+'</div></div>'+
+    '<div class="montant vert"><div class="petit">Encaissé cette année</div><div class="val">'+eur(k.annee)+'</div></div>'+
+    '<div class="montant orange"><div class="petit">Livré, en attente de paiement</div><div class="val">'+eur(k.attente)+'</div></div>'+
+    '<div class="montant"><div class="petit">Validé, pas encore livré</div><div class="val">'+eur(k.valide)+'</div></div></div></section>';
+  var dl=S.collabs.filter(function(c){return c.deadline&&STATUTS_FINIS.indexOf(c.statut)<0;}).sort(function(a,b){return a.deadline<b.deadline?-1:1;});
+  h+='<section class="carte"><div class="carte-titre"><h2>📅 Prochaines livraisons</h2></div>';
+  if(!dl.length)h+='<div class="vide">Aucune date limite de livraison à venir.</div>';
+  else h+=dl.map(function(c){
+    var j=ecart(aujourdhui(),c.deadline),late=j<0;
+    var txt=late?'⚠️ En retard de '+pluriel(-j,'jour'):(j===0?"Aujourd'hui !":(j===1?'Demain':'Dans '+j+' jours'));
+    return '<div class="ligne '+(late?'rouge':'')+'"><div class="infos"><strong>'+esc(c.marque)+'</strong> <span class="pill" data-st="'+slug(c.statut)+'">'+esc(c.statut)+'</span><div class="petit">À livrer le '+fr(c.deadline)+'</div></div><div class="'+(late?'rouge-txt':(j<=3?'orange-txt':'gras'))+'">'+txt+'</div><button class="btn btn-petit" data-action="modifier-collab" data-id="'+c.id+'">Ouvrir</button></div>';
+  }).join('');
+  h+='</section>';
+  return h;
+}
+
+/* ===================== RENDU : MES COLLABS ===================== */
+function indicateurType(c){
+  var e='<span class="ind ind-euro" title="Rémunérée">€</span>',g='<span class="ind ind-cadeau" title="Produit offert">🎁</span>';
+  if(c.type==='Rémunérée')return '<div class="type-zone">'+e+'<span class="lib">Rémunérée</span></div>';
+  if(c.type==='Produit offert seulement')return '<div class="type-zone">'+g+'<span class="lib">Produit offert</span></div>';
+  return '<div class="type-zone">'+e+g+'<span class="lib">Offert + rémunéré</span></div>';
+}
+function selectStatut(c,cls){
+  return '<select class="sel-statut '+(cls||'')+'" data-st="'+slug(c.statut)+'" data-change="statut" data-id="'+c.id+'" aria-label="Statut de '+esc(c.marque)+'">'+STATUTS.map(function(s){return '<option '+(s===c.statut?'selected':'')+'>'+s+'</option>';}).join('')+'</select>';
+}
+function libEcheance(c){
+  if(!c.deadline)return '<span class="petit">Pas de date</span>';
+  var fini=STATUTS_FINIS.indexOf(c.statut)>-1,j=ecart(aujourdhui(),c.deadline);
+  if(!fini&&j<0)return '<span class="rouge-txt">⚠️ '+fr(c.deadline)+' (retard '+(-j)+' j)</span>';
+  if(!fini&&j<=3)return '<span class="orange-txt">'+fr(c.deadline)+'</span>';
+  return fr(c.deadline);
+}
+function trierCollabs(a,b){
+  var t=ui.filtre.tri;
+  if(t==='marque')return norm(a.marque)<norm(b.marque)?-1:1;
+  if(t==='deadline'){if(!a.deadline&&!b.deadline)return 0;if(!a.deadline)return 1;if(!b.deadline)return -1;return a.deadline<b.deadline?-1:1;}
+  if(t==='relance'){return (aRelancer(b)?1:0)-(aRelancer(a)?1:0)||((b.dateDemande||'')<(a.dateDemande||'')?-1:1);}
+  return (b.dateDemande||'')<(a.dateDemande||'')?-1:((b.dateDemande||'')>(a.dateDemande||'')?1:0);
+}
+function collabsFiltrees(sansStatut){
+  var f=ui.filtre,q=norm(f.q);
+  return S.collabs.filter(function(c){
+    if(!sansStatut&&f.statut&&c.statut!==f.statut)return false;
+    if(f.type&&c.type!==f.type)return false;
+    if(f.marque&&c.marque!==f.marque)return false;
+    if(q&&norm([c.marque,c.contact,c.ou,c.notes,c.produit].join(' ')).indexOf(q)<0)return false;
+    return true;
+  }).sort(trierCollabs);
+}
+function ligneTable(c){
+  var rel=aRelancer(c),nb=Number(c.nbRelances)||0;
+  return '<tr class="'+(rel?'ligne-relance':'')+'"><td class="cell-marque"><strong>'+esc(c.marque)+'</strong>'+(c.exemple?' <span class="mini-ex">exemple</span>':'')+
+    '<div class="petit">'+esc(c.contact)+(c.ou?' · '+esc(c.ou):'')+'</div>'+(rel?'<span class="pastille-relance">⏰ À relancer</span>':'')+'</td>'+
+    '<td data-label="Statut">'+selectStatut(c)+'</td>'+
+    '<td data-label="Type">'+indicateurType(c)+'</td>'+
+    '<td data-label="Montant">'+(c.montant!==''&&c.montant!=null?'<strong>'+eur(c.montant)+'</strong>':'<span class="petit">·</span>')+'</td>'+
+    '<td data-label="Livraison">'+libEcheance(c)+'</td>'+
+    '<td data-label="Relances">'+(nb?pluriel(nb,'relance'):'<span class="petit">aucune</span>')+(c.derniereRelance?'<div class="petit">le '+fr(c.derniereRelance)+'</div>':'')+'</td>'+
+    '<td class="actions"><button class="btn btn-petit" data-action="modifier-collab" data-id="'+c.id+'">✏️ Modifier</button> <button class="btn btn-petit" data-action="messages" data-id="'+c.id+'">💬 Message</button> <button class="btn btn-petit btn-danger" data-action="supprimer-collab" data-id="'+c.id+'">🗑️ Supprimer</button></td></tr>';
+}
+function resultatsCollabs(){
+  var liste=collabsFiltrees(ui.vue==='kanban');
+  if(ui.vue==='kanban'){
+    return '<div class="kanban">'+STATUTS.map(function(s){
+      var items=liste.filter(function(c){return c.statut===s;});
+      return '<div class="colonne" data-col="'+esc(s)+'"><div class="colonne-tete"><span class="pill" data-st="'+slug(s)+'">'+s+'</span><span class="nb">'+items.length+'</span></div>'+
+        (items.map(ficheCollab).join('')||'<div class="petit" style="text-align:center;padding:14px 0">Rien ici</div>')+'</div>';
+    }).join('')+'</div>';
+  }
+  if(!liste.length)return '<div class="carte vide">'+(S.collabs.length?'Aucune collab ne correspond à ta recherche.':'Pas encore de collab. Clique sur « + Nouvelle collab » pour commencer.')+'</div>';
+  return '<div class="table-wrap"><table class="table-collabs"><thead><tr><th>Marque</th><th>Statut</th><th>Type</th><th>Montant</th><th>Livraison</th><th>Relances</th><th></th></tr></thead><tbody>'+liste.map(ligneTable).join('')+'</tbody></table></div>';
+}
+function ficheCollab(c){
+  var rel=aRelancer(c);
+  return '<div class="fiche '+(rel?'relance':'')+'" draggable="true" data-id="'+c.id+'"><div class="titre">'+esc(c.marque)+(c.exemple?' <span class="mini-ex">exemple</span>':'')+'</div>'+
+    (c.contact?'<div class="petit">'+esc(c.contact)+'</div>':'')+
+    '<div class="ligne-fiche">'+indicateurType(c)+(c.montant!==''&&c.montant!=null?'<strong>'+eur(c.montant)+'</strong>':'')+'</div>'+
+    (c.deadline?'<div class="ligne-fiche petit">📅 '+libEcheance(c)+'</div>':'')+
+    (rel?'<span class="pastille-relance">⏰ À relancer</span>':'')+
+    '<div class="pied"><button class="btn btn-petit" data-action="deplacer-collab" data-id="'+c.id+'" data-dir="-1" aria-label="Colonne précédente">◀</button>'+selectStatut(c)+'<button class="btn btn-petit" data-action="deplacer-collab" data-id="'+c.id+'" data-dir="1" aria-label="Colonne suivante">▶</button></div>'+
+    '<div class="pied"><button class="btn btn-petit" data-action="modifier-collab" data-id="'+c.id+'">✏️ Modifier</button><button class="btn btn-petit" data-action="messages" data-id="'+c.id+'">💬</button></div></div>';
+}
+function vueCollabs(){
+  var h='<div class="aide">💡 <strong>Toutes tes collabs au même endroit.</strong> Change un statut en un clic avec la liste de couleur. Choisis « Tableau » pour une liste, « Colonnes » pour voir tes collabs par étape, ou « Modèles de messages » pour tes relances toutes prêtes. Les montants et dates se mettent à jour partout.</div>';
+  h+='<div class="barre-outils"><button class="btn btn-principal btn-gros" data-action="nouvelle-collab">➕ Nouvelle collab</button><button class="btn btn-gros" data-action="csv-importer">📥 Importer un CSV</button><button class="btn btn-gros" data-action="csv-exporter">📤 Exporter en CSV</button></div>';
+  h+='<div class="groupe-btn" style="margin-bottom:14px">'+[['tableau','📋 Tableau'],['kanban','🗂️ Colonnes'],['modeles','💬 Modèles de messages']].map(function(v){
+    return '<button class="btn '+(ui.vue===v[0]?'btn-actif':'')+'" data-action="vue" data-vue="'+v[0]+'">'+v[1]+'</button>';}).join('')+'</div>';
+  if(ui.vue==='modeles')return h+vueModeles();
+  var remun=S.collabs.filter(function(c){return estRemuneree(c)&&c.statut!=='Refusée'&&c.statut!=='Abandonnée';}).length;
+  var gratuit=S.collabs.filter(function(c){return !estRemuneree(c)&&c.statut!=='Refusée'&&c.statut!=='Abandonnée';}).length;
+  var gagne=S.collabs.filter(estPayee).reduce(function(t,c){return t+(Number(c.montant)||0);},0);
+  h+='<div class="resume"><div class="tuile vert"><span class="ind ind-euro">€</span><div><div class="gros vert-txt">'+eur(gagne)+'</div><div class="petit">Total gagné (déjà encaissé)</div></div></div>'+
+     '<div class="tuile"><span class="ind ind-euro">€</span><div><div class="gros">'+remun+'</div><div class="petit">collabs rémunérées</div></div></div>'+
+     '<div class="tuile orange"><span class="ind ind-cadeau">🎁</span><div><div class="gros">'+gratuit+'</div><div class="petit">collabs sans rémunération (hors refusées)</div></div></div></div>';
+  var marques=[];S.collabs.forEach(function(c){if(c.marque&&marques.indexOf(c.marque)<0)marques.push(c.marque);});marques.sort(function(a,b){return norm(a)<norm(b)?-1:1;});
+  var f=ui.filtre;
+  h+='<div class="filtres"><input type="text" class="recherche" id="recherche" placeholder="🔍 Chercher une marque, un contact..." value="'+esc(f.q)+'" data-input="recherche" aria-label="Rechercher">'+
+    (ui.vue==='tableau'?'<select data-change="filtre" data-nom="statut" aria-label="Filtrer par statut"><option value="">Tous les statuts</option>'+STATUTS.map(function(s){return '<option '+(f.statut===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select>':'')+
+    '<select data-change="filtre" data-nom="type" aria-label="Filtrer par type"><option value="">Tous les types</option>'+TYPES.map(function(s){return '<option '+(f.type===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select>'+
+    '<select data-change="filtre" data-nom="marque" aria-label="Filtrer par marque"><option value="">Toutes les marques</option>'+marques.map(function(s){return '<option '+(f.marque===s?'selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
+    '<select data-change="filtre" data-nom="tri" aria-label="Trier"><option value="recent" '+(f.tri==='recent'?'selected':'')+'>Plus récentes d\'abord</option><option value="relance" '+(f.tri==='relance'?'selected':'')+'>À relancer en premier</option><option value="deadline" '+(f.tri==='deadline'?'selected':'')+'>Livraison la plus proche</option><option value="marque" '+(f.tri==='marque'?'selected':'')+'>Marque de A à Z</option></select></div>';
+  h+='<div id="resultats-collabs">'+resultatsCollabs()+'</div>';
+  return h;
+}
+function majResultats(){var z=$('#resultats-collabs');if(z)z.innerHTML=resultatsCollabs();}
+
+/* ===================== RENDU : MODÈLES DE MESSAGES ===================== */
+function vueModeles(){
+  var h='<div class="aide">💡 Modifie les textes comme tu veux, ils sont enregistrés tout seuls. Écris <strong>[Prénom]</strong>, <strong>[Marque]</strong> et <strong>[numéro de facture]</strong> : la page les remplace automatiquement quand tu copies le message pour une collab précise.</div>';
+  var ouvertes=S.collabs.filter(function(c){return c.statut!=='Refusée'&&c.statut!=='Abandonnée';});
+  S.modeles.forEach(function(m,i){
+    h+='<section class="carte"><h2 style="margin-bottom:10px">'+(i+1)+'. '+esc(m.titre)+'</h2><textarea rows="9" data-input="modele" data-idx="'+i+'" aria-label="Texte du modèle '+esc(m.titre)+'">'+esc(m.texte)+'</textarea>'+
+      '<div class="barre-outils" style="margin:12px 0 0"><button class="btn btn-principal" data-action="modele-copier" data-idx="'+i+'">📋 Copier le modèle</button>'+
+      '<select id="modele-collab-'+i+'" style="max-width:260px" aria-label="Choisir une collab"><option value="">Pour quelle collab ?</option>'+ouvertes.map(function(c){return '<option value="'+c.id+'">'+esc(c.marque)+(c.contact?' ('+esc(c.contact)+')':'')+'</option>';}).join('')+'</select>'+
+      '<button class="btn" data-action="modele-copier-collab" data-idx="'+i+'">📋 Copier pour cette collab</button>'+
+      '<button class="btn btn-petit" data-action="modele-reset" data-idx="'+i+'">↩️ Texte d\'origine</button></div></section>';
+  });
+  return h;
+}
+
+/* ===================== RENDU : CONTENUS ===================== */
+function listeChecks(v){return CHECK_BASE.concat(v.instagram?CHECK_INSTA:[]);}
+function progresVideo(v){var l=listeChecks(v),f=v.checks||{},n=l.filter(function(x){return f[x[0]];}).length;return {n:n,t:l.length};}
+function nomVideoMarque(v){var c=v.collabId?trouver(v.collabId):null;return c?c.marque:(v.marque||'');}
+function ficheVideo(v){
+  var p=progresVideo(v),pc=Math.round(p.n/p.t*100);
+  return '<div class="fiche" draggable="true" data-vid="'+v.id+'"><div class="titre">'+esc(v.titre)+(v.exemple?' <span class="mini-ex">exemple</span>':'')+'</div>'+
+    (nomVideoMarque(v)?'<div class="petit">🏷️ '+esc(nomVideoMarque(v))+'</div>':'')+
+    (v.instagram?'<div class="petit">📸 Instagram</div>':'')+
+    '<div class="progres" aria-label="Checklist"><span style="width:'+pc+'%"></span></div><div class="petit">Checklist : '+p.n+' sur '+p.t+'</div>'+
+    '<div class="pied"><button class="btn btn-petit" data-action="video-deplacer" data-id="'+v.id+'" data-dir="-1" aria-label="Étape précédente">◀</button><button class="btn btn-petit" style="flex:1" data-action="modifier-video" data-id="'+v.id+'">✏️ Ouvrir</button><button class="btn btn-petit" data-action="video-deplacer" data-id="'+v.id+'" data-dir="1" aria-label="Étape suivante">▶</button></div></div>';
+}
+function vueVideos(){
+  var h='<div class="barre-outils"><button class="btn btn-principal btn-gros" data-action="nouvelle-video">➕ Nouvelle vidéo</button></div>';
+  h+='<div class="kanban">'+ETAPES.map(function(e){
+    var items=S.videos.filter(function(v){return v.etape===e;});
+    return '<div class="colonne" data-vcol="'+esc(e)+'"><div class="colonne-tete"><strong>'+e+'</strong><span class="nb">'+items.length+'</span></div>'+(items.map(ficheVideo).join('')||'<div class="petit" style="text-align:center;padding:14px 0">Rien ici</div>')+'</div>';
+  }).join('')+'</div>';
+  return h;
+}
+function vueBriefs(){
+  if(!S.collabs.length)return '<div class="carte vide">Ajoute d\'abord une collab dans « Mes collabs » : tu pourras y coller son brief et ton script.</div>';
+  if(!trouver(ui.briefId))ui.briefId=S.collabs[0].id;
+  var c=trouver(ui.briefId);
+  return '<div class="carte"><div class="champ"><label for="choix-brief">Pour quelle collab ?</label><select id="choix-brief" data-change="brief-choix">'+S.collabs.slice().sort(function(a,b){return norm(a.marque)<norm(b.marque)?-1:1;}).map(function(x){return '<option value="'+x.id+'" '+(x.id===c.id?'selected':'')+'>'+esc(x.marque)+' ('+x.statut+')'+((x.brief||x.script)?' ✔':'')+'</option>';}).join('')+'</select></div>'+
+    '<div class="form-grille"><div class="champ"><label for="brief-txt">📄 Brief de la marque</label><textarea id="brief-txt" rows="14" placeholder="Colle ici le brief reçu par mail..." data-input="brief" data-id="'+c.id+'">'+esc(c.brief)+'</textarea><div class="barre-outils" style="margin:8px 0 0"><button class="btn btn-petit" data-action="copier-champ" data-id="'+c.id+'" data-champ="brief">📋 Copier</button></div></div>'+
+    '<div class="champ"><label for="script-txt">✍️ Mon script</label><textarea id="script-txt" rows="14" placeholder="Écris ton script ici..." data-input="script" data-id="'+c.id+'">'+esc(c.script)+'</textarea><div class="barre-outils" style="margin:8px 0 0"><button class="btn btn-petit" data-action="copier-champ" data-id="'+c.id+'" data-champ="script">📋 Copier</button></div></div></div>'+
+    '<p class="petit">Enregistré automatiquement dans ce navigateur. Le brief et le script ne font pas partie du CSV, mais ils sont dans la sauvegarde complète.</p></div>';
+}
+function vueIdees(){
+  var zones=[['hooks','🪝 Hooks qui marchent','Une phrase d\'accroche qui donne envie de rester...'],['scripts','📝 Scripts modèles','Un script que tu peux réutiliser...'],['formats','🎥 Idées de formats','Une idée de format de vidéo...']];
+  return '<div class="grille grille-idees">'+zones.map(function(z){
+    var l=S.idees[z[0]];
+    return '<section class="carte"><h2 style="margin-bottom:12px">'+z[1]+'</h2>'+
+      (l.map(function(it){return '<div class="idee"><p>'+esc(it.texte)+'</p><div class="groupe-btn"><button class="btn btn-petit btn-principal" data-action="idee-copier" data-zone="'+z[0]+'" data-id="'+it.id+'">📋 Copier</button><button class="btn btn-petit" data-action="idee-modifier" data-zone="'+z[0]+'" data-id="'+it.id+'">✏️</button><button class="btn btn-petit btn-danger" data-action="idee-supprimer" data-zone="'+z[0]+'" data-id="'+it.id+'" aria-label="Supprimer">🗑️</button></div></div>';}).join('')||'<p class="petit">Rien pour l\'instant.</p>')+
+      '<div class="champ" style="margin-top:12px"><textarea id="nouvelle-'+z[0]+'" rows="3" placeholder="'+z[2]+'"></textarea></div><button class="btn btn-principal" data-action="idee-ajouter" data-zone="'+z[0]+'">➕ Ajouter</button></section>';
+  }).join('')+'</div>';
+}
+function vueLiens(){
+  return '<div class="barre-outils"><button class="btn btn-principal btn-gros" data-action="lien-ajouter">➕ Ajouter un lien</button></div><div class="grille grille-liens">'+
+    (S.liens.map(function(l){return '<div class="lien-carte"><a class="btn btn-principal btn-gros" href="'+esc(urlSure(l.url)||'#')+'" target="_blank" rel="noopener">🔗 '+esc(l.nom)+'</a><div class="groupe-btn"><button class="btn btn-petit" data-action="lien-modifier" data-id="'+l.id+'">✏️ Modifier</button><button class="btn btn-petit btn-danger" data-action="lien-supprimer" data-id="'+l.id+'">🗑️ Supprimer</button></div></div>';}).join('')||'<div class="carte vide">Aucun lien pour l\'instant.</div>')+'</div>';
+}
+function vueContenus(){
+  var h='<div class="aide">💡 <strong>Tout pour créer tes vidéos.</strong> Suis chaque vidéo étape par étape avec sa checklist, garde les briefs et tes scripts, pioche dans ta banque d\'idées et retrouve tes liens utiles.</div>';
+  h+='<div class="sous-onglets">'+[['videos','🎬 Mes vidéos'],['briefs','📄 Briefs et scripts'],['idees','💡 Banque d\'idées'],['liens','🔗 Liens rapides']].map(function(s){
+    return '<button class="btn '+(ui.sous===s[0]?'btn-actif':'')+'" data-action="sous" data-sous="'+s[0]+'">'+s[1]+'</button>';}).join('')+'</div>';
+  h+={videos:vueVideos,briefs:vueBriefs,idees:vueIdees,liens:vueLiens}[ui.sous]();
+  return h;
+}
+
+/* ===================== RENDU : MA GESTION ===================== */
+function encaissementsAnnee(an){
+  var mois=[],i;for(i=0;i<12;i++)mois.push({somme:0,nb:0});
+  var sansDate=0;
+  S.collabs.forEach(function(c){
+    if(!estPayee(c))return;
+    if(!c.datePaiement){sansDate++;return;}
+    var p=c.datePaiement.split('-').map(Number);
+    if(p[0]===an){mois[p[1]-1].somme+=Number(c.montant)||0;mois[p[1]-1].nb++;}
+  });
+  return {mois:mois,sansDate:sansDate};
+}
+function vueGestion(){
+  var an=ui.annee,enc=encaissementsAnnee(an),cumul=0;
+  var annees=[new Date().getFullYear()];
+  S.collabs.forEach(function(c){if(c.datePaiement){var y=Number(c.datePaiement.slice(0,4));if(annees.indexOf(y)<0)annees.push(y);}});
+  annees.sort(function(a,b){return b-a;});
+  if(annees.indexOf(an)<0)annees.push(an);
+  var total=enc.mois.reduce(function(t,m){return t+m.somme;},0);
+  var plafond=Number(S.reglages.plafond)||0;
+  var pct=plafond>0?Math.min(100,total/plafond*100):0;
+  var h='<div class="aide">💡 <strong>Ta petite comptabilité de micro-entreprise.</strong> Les encaissements viennent des collabs payées (avec leur date de paiement). Les listes du bas te disent quoi facturer et qui relancer pour être payée.</div>';
+  h+='<section class="carte"><div class="carte-titre"><h2>🎯 Mon plafond de chiffre d\'affaires</h2><div class="reglage-jours"><label for="annee" style="margin:0">Année</label><select id="annee" data-change="annee" style="width:auto">'+annees.map(function(y){return '<option '+(y===an?'selected':'')+'>'+y+'</option>';}).join('')+'</select></div></div>'+
+    '<div class="champ" style="max-width:420px"><label for="plafond">Mon plafond (€), à saisir par moi</label><input type="number" id="plafond" min="0" step="1" inputmode="numeric" placeholder="Ex : saisis ton plafond" value="'+esc(S.reglages.plafond)+'" data-change="plafond"><span class="petit">Vérifie le bon montant sur le site officiel de ta micro-entreprise.</span></div>';
+  if(plafond>0){
+    h+='<div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><span class="'+(pct>=90?'danger':(pct>=70?'attention':''))+'" style="width:'+pct+'%"></span></div>'+
+      '<p style="margin-top:10px"><strong>'+eur(total)+'</strong> encaissés en '+an+' sur <strong>'+eur(plafond)+'</strong> ('+Math.round(pct)+' %). Il te reste <strong>'+eur(Math.max(0,plafond-total))+'</strong>.</p>';
+  }else h+='<p class="petit">Saisis ton plafond ci-dessus pour voir ta jauge de progression.</p>';
+  h+='</section>';
+  h+='<section class="carte"><div class="carte-titre"><h2>📆 Mes encaissements '+an+'</h2></div><div class="defile"><table class="simple"><thead><tr><th>Mois</th><th>Paiements</th><th>Encaissé</th><th>Cumul</th></tr></thead><tbody>'+
+    enc.mois.map(function(m,i){cumul+=m.somme;return '<tr class="'+(m.nb?'':'vide-mois')+'"><td>'+MOIS[i]+'</td><td>'+m.nb+'</td><td>'+(m.nb?eur(m.somme):'·')+'</td><td>'+eur(cumul)+'</td></tr>';}).join('')+
+    '<tr class="total"><td>Total '+an+'</td><td>'+enc.mois.reduce(function(t,m){return t+m.nb;},0)+'</td><td>'+eur(total)+'</td><td>'+eur(total)+'</td></tr></tbody></table></div>'+
+    (enc.sansDate?'<p class="petit" style="margin-top:10px">⚠️ '+pluriel(enc.sansDate,'collab payée n\'a')+(enc.sansDate>1?'':'')+' pas de date de paiement et n\'est comptée dans aucun mois. Ouvre-la pour ajouter la date.</p>':'')+'</section>';
+  var afact=S.collabs.filter(function(c){return c.statut==='Livrée'&&c.facture!=='Oui'&&estRemuneree(c);});
+  h+='<section class="carte"><div class="carte-titre"><h2>🧾 Factures à envoyer</h2></div>';
+  if(!afact.length)h+='<div class="vide">🎉 Aucune facture en attente.</div>';
+  else h+=afact.map(function(c){return '<div class="ligne"><div class="infos"><strong>'+esc(c.marque)+'</strong>'+(c.exemple?' <span class="mini-ex">exemple</span>':'')+'<div class="petit">Livrée, '+(c.montant!==''?eur(c.montant):'montant à saisir')+(c.contact?' · '+esc(c.contact):'')+'</div></div><div class="boutons"><button class="btn btn-vert btn-petit" data-action="facture-envoyee" data-id="'+c.id+'">✅ Facture envoyée</button><button class="btn btn-petit" data-action="modifier-collab" data-id="'+c.id+'">✏️ Ouvrir</button></div></div>';}).join('');
+  h+='<p class="petit" style="margin-top:8px">Les collabs « produit offert seulement » ne sont pas listées : il n\'y a rien à facturer.</p></section>';
+  var apayer=S.collabs.filter(function(c){return c.facture==='Oui'&&!estPayee(c)&&c.statut!=='Refusée'&&c.statut!=='Abandonnée';});
+  var tot=apayer.reduce(function(t,c){return t+(Number(c.montant)||0);},0);
+  h+='<section class="carte"><div class="carte-titre"><h2>⏳ Paiements à relancer</h2>'+(apayer.length?'<strong class="orange-txt">'+eur(tot)+' en attente</strong>':'')+'</div>';
+  if(!apayer.length)h+='<div class="vide">🎉 Aucun paiement en attente.</div>';
+  else h+=apayer.map(function(c){return '<div class="ligne"><div class="infos"><strong>'+esc(c.marque)+'</strong>'+(c.exemple?' <span class="mini-ex">exemple</span>':'')+' <strong>'+(c.montant!==''?eur(c.montant):'')+'</strong><div class="petit">Facture envoyée, paiement pas encore reçu'+(c.contact?' · '+esc(c.contact):'')+'</div><div style="margin-top:6px"><input type="text" class="fact-input" placeholder="N° de facture" value="'+esc(c.numFacture)+'" data-change="numfacture" data-id="'+c.id+'" aria-label="Numéro de facture"></div></div><div class="boutons"><button class="btn btn-principal btn-petit" data-action="relance-paiement" data-id="'+c.id+'">📋 Copier le message de relance</button><button class="btn btn-vert btn-petit" data-action="paiement-recu" data-id="'+c.id+'">💶 Paiement reçu</button></div></div>';}).join('');
+  h+='</section>';
+  return h;
+}
+
+/* ===================== RENDU GLOBAL ===================== */
+function render(){
+  majEntete();
+  var f={accueil:vueAccueil,collabs:vueCollabs,contenus:vueContenus,gestion:vueGestion}[ui.tab];
+  $('#app').innerHTML=f();
+}
+function aller(tab){
+  ui.tab=tab;
+  try{history.replaceState(null,'','#'+tab);}catch(e){}
+  render();window.scrollTo(0,0);
+}
+
+/* ===================== FORMULAIRES ===================== */
+function champ(nom,label,html,plein,aide){
+  return '<div class="champ '+(plein?'plein':'')+'"><label for="f-'+nom+'">'+label+'</label>'+html+(aide?'<span class="petit">'+aide+'</span>':'')+'</div>';
+}
+function formCollab(id){
+  var c=id?trouver(id):completerCollab({dateDemande:aujourdhui()});
+  var inp=function(n,t,extra){return '<input id="f-'+n+'" name="'+n+'" type="'+t+'" value="'+esc(c[n]==null?'':c[n])+'" '+(extra||'')+'>';};
+  var sel=function(n,opts){return '<select id="f-'+n+'" name="'+n+'">'+opts.map(function(o){return '<option '+(c[n]===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>';};
+  var h='<h3>'+(id?'Modifier la collab':'Nouvelle collab')+'</h3><form data-form="collab" data-id="'+(id||'')+'" autocomplete="off"><div class="form-grille">'+
+    champ('marque','Marque *',inp('marque','text','required'))+champ('contact','Contact',inp('contact','text'),false,'Prénom Nom ou adresse mail')+
+    champ('ou','Où trouvée',inp('ou','text','list="liste-ou"'))+'<datalist id="liste-ou"><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>Mail</option><option>Plateforme UGC</option><option>Bouche à oreille</option></datalist>'+
+    champ('dateDemande','Date de la demande',inp('dateDemande','date'))+champ('statut','Statut',sel('statut',STATUTS))+champ('type','Type de collab',sel('type',TYPES))+
+    champ('montant','Montant (€)',inp('montant','number','min="0" step="0.01" inputmode="decimal"'))+champ('produit','Produit reçu',inp('produit','text','list="liste-produit"'),false,'Oui, Non, ou le nom du produit')+'<datalist id="liste-produit"><option>Oui</option><option>Non</option></datalist>'+
+    '</div><h4 class="form-titre">Suivi</h4><div class="form-grille">'+
+    champ('deadline','Date limite de livraison',inp('deadline','date'))+champ('derniereRelance','Dernière relance',inp('derniereRelance','date'))+champ('nbRelances','Nb de relances',inp('nbRelances','number','min="0" step="1" inputmode="numeric"'))+'<span></span></div>'+
+    '<h4 class="form-titre">Facturation</h4><div class="form-grille">'+champ('facture','Facture envoyée',sel('facture',['Non','Oui']))+champ('numFacture','N° de facture',inp('numFacture','text'),false,'Pour tes messages de relance de paiement')+
+    champ('paiement','Paiement reçu',sel('paiement',['Non','Oui']))+champ('datePaiement','Date du paiement',inp('datePaiement','date'))+'</div>'+
+    '<h4 class="form-titre">Plus d\'infos</h4><div class="form-grille">'+champ('lienMail','Lien du mail',inp('lienMail','url','placeholder="https://mail.google.com/..."'),true)+
+    champ('notes','Notes','<textarea id="f-notes" name="notes" rows="4">'+esc(c.notes)+'</textarea>',true)+'</div>'+
+    '<div class="modal-actions"><button type="button" class="btn btn-gros" data-action="fermer-modal">Annuler</button><button type="submit" class="btn btn-principal btn-gros">💾 Enregistrer</button></div></form>';
+  ouvrirModal(h,true);
+}
+function enregistrerCollab(form){
+  var d=new FormData(form),id=form.dataset.id,c=id?trouver(id):null,nouveau=!c;
+  var o={};
+  ['marque','contact','ou','dateDemande','statut','type','produit','deadline','derniereRelance','facture','numFacture','paiement','datePaiement','lienMail','notes'].forEach(function(k){o[k]=String(d.get(k)||'').trim();});
+  if(!o.marque){toast('Il me faut au moins le nom de la marque 🙂',{erreur:true});return;}
+  o.montant=d.get('montant')===''||d.get('montant')==null?'':Number(d.get('montant'));
+  o.nbRelances=Math.max(0,parseInt(d.get('nbRelances'),10)||0);
+  if(nouveau){c=completerCollab({});S.collabs.push(c);}
+  Object.assign(c,o);
+  if(o.statut==='Payée')majStatut(c,'Payée');
+  sauver();fermerModal();render();
+  toast(nouveau?'Collab ajoutée ✓':'Modifications enregistrées ✓');
+}
+function formVideo(id){
+  var v=id?trouverVideo(id):{id:'',titre:'',collabId:'',marque:'',etape:'Idée',instagram:false,checks:{},notes:''};
+  var chk=function(l){return l.map(function(x){return '<label class="case"><input type="checkbox" name="chk_'+x[0]+'" '+(v.checks&&v.checks[x[0]]?'checked':'')+' data-change="chk" data-id="'+(id||'')+'" data-cle="'+x[0]+'"> '+x[1]+'</label>';}).join('');};
+  var h='<h3>'+(id?'Ma vidéo':'Nouvelle vidéo')+'</h3><form data-form="video" data-id="'+(id||'')+'" autocomplete="off"><div class="form-grille">'+
+    champ('titre','Titre de la vidéo *','<input id="f-titre" name="titre" type="text" required value="'+esc(v.titre)+'">',true)+
+    champ('collabId','Collab liée','<select id="f-collabId" name="collabId"><option value="">Aucune</option>'+S.collabs.map(function(c){return '<option value="'+c.id+'" '+(c.id===v.collabId?'selected':'')+'>'+esc(c.marque)+'</option>';}).join('')+'</select>')+
+    champ('marque','Ou marque (si pas de collab)','<input id="f-marque" name="marque" type="text" value="'+esc(v.marque)+'">')+
+    champ('etape','Avancement','<select id="f-etape" name="etape">'+ETAPES.map(function(e){return '<option '+(e===v.etape?'selected':'')+'>'+e+'</option>';}).join('')+'</select>')+
+    '<div class="champ"><label>&nbsp;</label><label class="case"><input type="checkbox" name="instagram" '+(v.instagram?'checked':'')+' data-change="insta" data-id="'+(id||'')+'"> 📸 C\'est une publication Instagram</label></div>'+
+    '</div><h4 class="form-titre">✅ Ma checklist</h4>'+chk(CHECK_BASE)+'<div id="chk-insta" '+(v.instagram?'':'hidden')+'>'+chk(CHECK_INSTA)+'</div>'+
+    '<div class="champ" style="margin-top:12px"><label for="f-vnotes">Notes</label><textarea id="f-vnotes" name="notes" rows="3">'+esc(v.notes)+'</textarea></div>'+
+    '<div class="modal-actions">'+(id?'<button type="button" class="btn btn-danger" data-action="supprimer-video" data-id="'+id+'">🗑️ Supprimer</button>':'')+'<button type="button" class="btn" data-action="fermer-modal">Annuler</button><button type="submit" class="btn btn-principal">💾 Enregistrer</button></div></form>';
+  ouvrirModal(h,true);
+}
+function enregistrerVideo(form){
+  var d=new FormData(form),id=form.dataset.id,v=id?trouverVideo(id):null,nouveau=!v;
+  var titre=String(d.get('titre')||'').trim();
+  if(!titre){toast('Donne un titre à ta vidéo 🙂',{erreur:true});return;}
+  if(nouveau){v={id:uid(),checks:{}};S.videos.push(v);}
+  v.titre=titre;v.collabId=String(d.get('collabId')||'');v.marque=String(d.get('marque')||'').trim();
+  v.etape=String(d.get('etape'));v.instagram=!!d.get('instagram');v.notes=String(d.get('notes')||'');
+  var checks={};CHECK_BASE.concat(CHECK_INSTA).forEach(function(x){checks[x[0]]=!!d.get('chk_'+x[0]);});
+  v.checks=checks;
+  sauver();fermerModal();render();toast('Vidéo enregistrée ✓');
+}
+function formLien(id){
+  var l=id?S.liens.filter(function(x){return x.id===id;})[0]:{nom:'',url:''};
+  ouvrirModal('<h3>'+(id?'Modifier le lien':'Nouveau lien')+'</h3><form data-form="lien" data-id="'+(id||'')+'" autocomplete="off">'+champ('nom','Nom du lien','<input id="f-nom" name="nom" type="text" required value="'+esc(l.nom)+'">',true)+champ('url','Adresse (https://...)','<input id="f-url" name="url" type="text" required value="'+esc(l.url)+'">',true)+'<div class="modal-actions"><button type="button" class="btn" data-action="fermer-modal">Annuler</button><button type="submit" class="btn btn-principal">💾 Enregistrer</button></div></form>');
+}
+function enregistrerLien(form){
+  var d=new FormData(form),id=form.dataset.id,nom=String(d.get('nom')||'').trim(),url=String(d.get('url')||'').trim();
+  if(!nom||!url){toast('Il manque le nom ou l\'adresse',{erreur:true});return;}
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  if(id){var l=S.liens.filter(function(x){return x.id===id;})[0];l.nom=nom;l.url=url;}
+  else S.liens.push({id:uid(),nom:nom,url:url});
+  sauver();fermerModal();render();toast('Lien enregistré ✓');
+}
+function formIdee(zone,id){
+  var it=S.idees[zone].filter(function(x){return x.id===id;})[0];
+  ouvrirModal('<h3>Modifier</h3><form data-form="idee" data-zone="'+zone+'" data-id="'+id+'"><div class="champ"><textarea name="texte" rows="7" required>'+esc(it.texte)+'</textarea></div><div class="modal-actions"><button type="button" class="btn" data-action="fermer-modal">Annuler</button><button type="submit" class="btn btn-principal">💾 Enregistrer</button></div></form>');
+}
+
+/* ===================== MESSAGES POUR UNE COLLAB ===================== */
+function ouvrirMessages(id,idx){
+  var c=trouver(id);if(!c)return;
+  ui.msg={id:id,idx:idx==null?indexModele(c):idx};
+  majModalMessages();
+}
+function majModalMessages(){
+  var c=trouver(ui.msg.id),i=ui.msg.idx;
+  ouvrirModal('<h3>💬 Message pour '+esc(c.marque)+'</h3><p class="petit">Choisis un modèle : [Prénom], [Marque] et [numéro de facture] sont déjà remplacés.</p><div class="chips">'+S.modeles.map(function(m,k){return '<button class="btn btn-petit '+(k===i?'btn-actif':'')+'" data-action="msg-choisir" data-idx="'+k+'">'+esc(m.titre)+'</button>';}).join('')+'</div><div class="apercu">'+esc(remplir(S.modeles[i].texte,c))+'</div><div class="modal-actions"><button class="btn btn-gros" data-action="fermer-modal">Fermer</button><button class="btn btn-principal btn-gros" data-action="msg-copier">📋 Copier ce message</button></div>',true);
+}
+
+/* ===================== CSV ===================== */
+function detecterSeparateur(t){
+  var q=false,c={',':0,';':0,'\t':0},i,ch;
+  for(i=0;i<t.length;i++){ch=t[i];if(ch==='"')q=!q;else if(!q){if(ch==='\n')break;if(ch in c)c[ch]++;}}
+  return Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0];
+}
+function parserCSV(t){
+  t=t.replace(/^﻿/,'');
+  var sep=detecterSeparateur(t),rows=[],row=[],cur='',q=false,i,ch;
+  for(i=0;i<t.length;i++){
+    ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===sep){row.push(cur);cur='';}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cur);cur='';rows.push(row);row=[];}
+    else cur+=ch;
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!=='';});});
+}
+function cleHeader(s){return norm(s).replace(/[^a-z0-9]/g,'');}
+function ouiNon(v){return ['oui','yes','true','vrai','x','1','ok','✓','✔','envoye','envoyee','recu','recue','paye','payee'].indexOf(norm(v))>-1?'Oui':'Non';}
+function lireStatut(v){
+  var n=norm(v);if(!n)return 'À trier';
+  var t=STATUTS.filter(function(s){return norm(s)===n;})[0];if(t)return t;
+  t=STATUTS.filter(function(s){return norm(s).indexOf(n)>-1||n.indexOf(norm(s))>-1;})[0];
+  return t||'À trier';
+}
+function lireType(v,montant){
+  var n=norm(v);
+  if(n.indexOf('offert')>-1&&(n.indexOf('+')>-1||n.indexOf('remun')>-1))return TYPES[2];
+  if(n.indexOf('offert')>-1||n.indexOf('gratuit')>-1||n.indexOf('echange')>-1)return TYPES[1];
+  if(n.indexOf('remun')>-1||n.indexOf('payee')>-1||n.indexOf('paye')>-1)return TYPES[0];
+  return Number(montant)>0?TYPES[0]:TYPES[1];
+}
+function analyserCSV(texte){
+  var rows=parserCSV(texte);
+  if(rows.length<2)return {erreur:'Le fichier semble vide.'};
+  var entete=rows[0].map(cleHeader),idx={},trouvees=0;
+  COLS.forEach(function(c){var i=entete.indexOf(cleHeader(c[0]));if(i<0&&c[1]==='montant')i=entete.indexOf('montant');idx[c[1]]=i;if(i>-1)trouvees++;});
+  if(trouvees<3)return {erreur:'Je ne reconnais pas les colonnes. La première ligne doit contenir : Marque, Contact, Où trouvée, Date de la demande, Statut...'};
+  var items=[],ignorees=0;
+  rows.slice(1).forEach(function(r){
+    var g=function(k){return idx[k]>-1&&r[idx[k]]!=null?String(r[idx[k]]).trim():'';};
+    if(!g('marque')){ignorees++;return;}
+    var montant=lireMontant(g('montant'));
+    items.push(completerCollab({
+      marque:g('marque'),contact:g('contact'),ou:g('ou'),dateDemande:lireDate(g('dateDemande')),statut:lireStatut(g('statut')),
+      type:lireType(g('type'),montant),montant:montant,produit:g('produit'),deadline:lireDate(g('deadline')),derniereRelance:lireDate(g('derniereRelance')),
+      nbRelances:parseInt(g('nbRelances'),10)||0,facture:ouiNon(g('facture')),paiement:ouiNon(g('paiement')),datePaiement:lireDate(g('datePaiement')),
+      lienMail:g('lienMail'),notes:g('notes')
+    }));
+  });
+  return {items:items,ignorees:ignorees};
+}
+function exporterCSV(){
+  var l=S.collabs.filter(function(c){return !c.exemple;});
+  if(!l.length){toast('Rien à exporter (les collabs d\'exemple ne sont pas exportées).',{erreur:true});return;}
+  var q=function(s){s=String(s==null?'':s);return /[",;\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  var lignes=[COLS.map(function(c){return q(c[0]);}).join(',')];
+  l.forEach(function(c){
+    lignes.push(COLS.map(function(col){
+      var k=col[1],v=c[k];
+      if(CLES_DATES.indexOf(k)>-1)v=fr(v);
+      else if(k==='montant')v=(v===''||v==null)?'':String(v).replace('.',',');
+      return q(v);
+    }).join(','));
+  });
+  telecharger('collabs-lindsey-'+aujourdhui()+'.csv','﻿'+lignes.join('\r\n'),'text/csv;charset=utf-8');
+  toast('CSV exporté ✓ ('+l.length+' collabs)');
+}
+function lireFichierTexte(file,cb){
+  var r=new FileReader();
+  r.onload=function(){
+    var buf=r.result,txt;
+    try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+    catch(e){txt=new TextDecoder('windows-1252').decode(buf);}
+    cb(txt);
+  };
+  r.onerror=function(){toast('Impossible de lire ce fichier',{erreur:true});};
+  r.readAsArrayBuffer(file);
+}
+function cleDoublon(c){return norm(c.marque)+'|'+(c.dateDemande||'');}
+function importer(mode){
+  var items=ui.importEnAttente;if(!items)return;
+  var ajout=0,maj=0;
+  if(mode==='remplacer'){
+    S.collabs=items.slice();ajout=items.length;
+  }else{
+    items.forEach(function(n){
+      var ex=S.collabs.filter(function(c){return !c.exemple&&cleDoublon(c)===cleDoublon(n);})[0];
+      if(ex){var gard={id:ex.id,numFacture:ex.numFacture,brief:ex.brief,script:ex.script};Object.assign(ex,n,gard);maj++;}
+      else{S.collabs.push(n);ajout++;}
+    });
+  }
+  ui.importEnAttente=null;sauver();fermerModal();ui.vue='tableau';render();
+  toast('Import terminé : '+ajout+' ajoutée'+(ajout>1?'s':'')+(maj?', '+maj+' mise'+(maj>1?'s':'')+' à jour':'')+' ✓');
+}
+
+/* ===================== SAUVEGARDE JSON ===================== */
+function sauvegarderJSON(){
+  S.derniereSauvegarde=new Date().toISOString();sauver();
+  telecharger('sauvegarde-lindsey-studio-'+aujourdhui()+'.json',JSON.stringify(S,null,2),'application/json');
+  render();toast('Sauvegarde téléchargée ✓ Garde-la bien au chaud 💾');
+}
+function restaurerJSON(texte){
+  var o;
+  try{o=JSON.parse(texte);}catch(e){toast('Ce fichier n\'est pas une sauvegarde valide.',{erreur:true});return;}
+  if(!o||!Array.isArray(o.collabs)){toast('Ce fichier n\'est pas une sauvegarde de ton suivi.',{erreur:true});return;}
+  confirmer({titre:'Restaurer cette sauvegarde ?',texte:'Elle contient <strong>'+o.collabs.length+' collabs</strong>. Tes données actuelles seront <strong>remplacées</strong>. Pense à sauvegarder d\'abord si tu as un doute.',oui:'Oui, restaurer'},function(){
+    S=fusionner(o);sauver();render();toast('Sauvegarde restaurée ✓');
+  });
+}
+
+/* ===================== DONNÉES D'EXEMPLE ===================== */
+function chargerExemples(){
+  var P=plusJours,e=function(o){o.exemple=true;return completerCollab(o);};
+  var L=[
+    e({marque:'Maison Pétale',contact:'Camille Roux',ou:'Instagram',dateDemande:P(-12),statut:'Demande envoyée',type:'Rémunérée',montant:250,notes:'Soin visage, a répondu à ma story.'}),
+    e({marque:'Doux Matin',contact:'Léa Bernard',ou:'TikTok',dateDemande:P(-20),statut:'Sans réponse',type:'Produit offert + rémunération',montant:150,derniereRelance:P(-9),nbRelances:1}),
+    e({marque:'Naturelle & Co',contact:'Sophie Martin',ou:'Mail',dateDemande:P(-15),statut:'Relancée',type:'Rémunérée',montant:180,derniereRelance:P(-2),nbRelances:1}),
+    e({marque:'Bulle de Savon',contact:'Inès Moreau',ou:'Instagram',dateDemande:P(-6),statut:'En discussion',type:'Produit offert seulement',notes:'Ils proposent un coffret en échange de 2 vidéos.'}),
+    e({marque:'Studio Lumière',contact:'Hugo Petit',ou:'LinkedIn',dateDemande:P(-18),statut:'Validée',type:'Rémunérée',montant:300,deadline:P(6),brief:'Présenter la lampe en 30 secondes, ton chaleureux, mentionner la livraison offerte.',script:'Hook : "Ma maison était trop sombre le soir..."'}),
+    e({marque:'Pause Thé',contact:'Manon Leroy',ou:'Instagram',dateDemande:P(-25),statut:'En production',type:'Produit offert + rémunération',montant:180,produit:'Oui',deadline:P(-2)}),
+    e({marque:'Kiddo Box',contact:'Julie Faure',ou:'Plateforme UGC',dateDemande:P(-40),statut:'Livrée',type:'Rémunérée',montant:220,deadline:P(-6),facture:'Non'}),
+    e({marque:'Éclat Bio',contact:'Nadia Girard',ou:'Mail',dateDemande:P(-50),statut:'Livrée',type:'Rémunérée',montant:120,facture:'Oui',numFacture:'2026-014',deadline:P(-20)}),
+    e({marque:'Mon Petit Panier',contact:'Paul Simon',ou:'TikTok',dateDemande:P(-45),statut:'Payée',type:'Rémunérée',montant:200,facture:'Oui',paiement:'Oui',datePaiement:P(-1)}),
+    e({marque:'Bella Maison',contact:'Clara Dubois',ou:'Instagram',dateDemande:P(-80),statut:'Payée',type:'Produit offert + rémunération',montant:350,facture:'Oui',paiement:'Oui',datePaiement:P(-40)}),
+    e({marque:'Marque Pressée',contact:'Anne Colin',ou:'Mail',dateDemande:P(-30),statut:'Refusée',type:'Rémunérée',montant:100}),
+    e({marque:'Frais Minute',contact:'Théo Blanc',ou:'Instagram',dateDemande:P(0),statut:'À trier',type:'Produit offert seulement'})
+  ];
+  S.collabs=S.collabs.concat(L);
+  var idDe=function(m){return L.filter(function(c){return c.marque===m;})[0].id;};
+  var ck=function(n){var o={},i;for(i=0;i<n;i++)o[CHECK_BASE[i][0]]=true;return o;};
+  S.videos=S.videos.concat([
+    {id:uid(),titre:'Présentation de la lampe',collabId:idDe('Studio Lumière'),marque:'',etape:'Script',instagram:true,checks:ck(1),notes:'',exemple:true},
+    {id:uid(),titre:'Ma routine thé du soir',collabId:idDe('Pause Thé'),marque:'',etape:'Montage',instagram:false,checks:ck(4),notes:'',exemple:true},
+    {id:uid(),titre:'Unboxing coffret enfants',collabId:idDe('Kiddo Box'),marque:'',etape:'Publiée',instagram:true,checks:Object.assign(ck(8),{partenariat:true,lien:true}),notes:'',exemple:true}
+  ]);
+  sauver();ui.tab='accueil';render();window.scrollTo(0,0);
+  toast('Exemples chargés 🧪 Tu peux tout essayer sans risque');
+}
+function effacerExemples(){
+  confirmer({titre:'Effacer les exemples ?',texte:'Seules les données d\'exemple seront supprimées. Tes vraies collabs et vidéos ne sont pas touchées.',oui:'Oui, effacer les exemples'},function(){
+    S.collabs=S.collabs.filter(function(c){return !c.exemple;});
+    S.videos=S.videos.filter(function(v){return !v.exemple;});
+    sauver();render();toast('Exemples effacés ✓');
+  });
+}
+
+/* ===================== ACTIONS (clics) ===================== */
+var A={};
+A['onglet']=function(el){aller(el.dataset.tab);};
+A['aller-relances']=function(){aller('accueil');setTimeout(function(){var b=$('#bloc-relances');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});},50);};
+A['fermer-modal']=function(){fermerModal();};
+A['confirmer-oui']=function(){var f=ui.confirmCb;ui.confirmCb=null;fermerModal();if(f)f();};
+A['exemples-charger']=chargerExemples;
+A['exemples-effacer']=effacerExemples;
+A['json-sauver']=sauvegarderJSON;
+A['json-restaurer']=function(){var f=$('#file-json');f.value='';f.click();};
+A['csv-importer']=function(){var f=$('#file-csv');f.value='';f.click();};
+A['csv-exporter']=exporterCSV;
+A['nouvelle-collab']=function(){formCollab('');};
+A['modifier-collab']=function(el){formCollab(el.dataset.id);};
+A['supprimer-collab']=function(el){
+  var c=trouver(el.dataset.id);if(!c)return;
+  confirmer({titre:'Supprimer cette collab ?',texte:'Tu vas supprimer la collab <strong>'+esc(c.marque)+'</strong>. Cette action est définitive.',oui:'Oui, supprimer',danger:true},function(){
+    S.collabs=S.collabs.filter(function(x){return x.id!==c.id;});
+    S.videos.forEach(function(v){if(v.collabId===c.id){v.marque=v.marque||c.marque;v.collabId='';}});
+    sauver();render();toast('Collab supprimée');
+  });
+};
+A['vue']=function(el){ui.vue=el.dataset.vue;render();};
+A['filtrer-statut']=function(el){ui.filtre.statut=el.dataset.statut;ui.vue='tableau';aller('collabs');};
+A['deplacer-collab']=function(el){
+  var c=trouver(el.dataset.id),i=STATUTS.indexOf(c.statut)+Number(el.dataset.dir);
+  if(i<0||i>=STATUTS.length)return;
+  majStatut(c,STATUTS[i]);sauver();render();
+};
+A['relance-copier']=function(el){
+  var c=trouver(el.dataset.id);
+  copier(remplir(S.modeles[indexModele(c)].texte,c),'Message copié ! Colle-le dans ton mail 💌');
+};
+A['relance-faite']=function(el){
+  var c=trouver(el.dataset.id),avant={statut:c.statut,derniereRelance:c.derniereRelance,nbRelances:c.nbRelances};
+  c.derniereRelance=aujourdhui();c.nbRelances=(Number(c.nbRelances)||0)+1;c.statut='Relancée';
+  sauver();render();
+  toast('C\'est noté pour '+c.marque+' ✓',{action:{label:'Annuler',fn:function(){Object.assign(c,avant);sauver();render();}}});
+};
+A['relance-paiement']=function(el){var c=trouver(el.dataset.id);copier(remplir(S.modeles[3].texte,c),'Message de relance de paiement copié 💌');};
+A['facture-envoyee']=function(el){var c=trouver(el.dataset.id);c.facture='Oui';sauver();render();toast('Facture marquée comme envoyée ✓');};
+A['paiement-recu']=function(el){var c=trouver(el.dataset.id);majStatut(c,'Payée');sauver();render();toast('Bravo, paiement enregistré 🎉');};
+A['messages']=function(el){ouvrirMessages(el.dataset.id);};
+A['msg-choisir']=function(el){ui.msg.idx=Number(el.dataset.idx);majModalMessages();};
+A['msg-copier']=function(){var c=trouver(ui.msg.id);copier(remplir(S.modeles[ui.msg.idx].texte,c));};
+A['modele-copier']=function(el){copier(S.modeles[Number(el.dataset.idx)].texte,'Modèle copié ✓');};
+A['modele-copier-collab']=function(el){
+  var i=Number(el.dataset.idx),sel=$('#modele-collab-'+i),c=sel&&sel.value?trouver(sel.value):null;
+  if(!c){toast('Choisis d\'abord une collab dans la liste 🙂',{erreur:true});return;}
+  copier(remplir(S.modeles[i].texte,c),'Message copié pour '+c.marque+' ✓');
+};
+A['modele-reset']=function(el){
+  var i=Number(el.dataset.idx);
+  confirmer({titre:'Remettre le texte d\'origine ?',texte:'Ta version de ce modèle sera remplacée par le texte de départ.',oui:'Oui, remettre'},function(){S.modeles[i].texte=MODELES_DEFAUT[i].texte;sauver();render();});
+};
+A['sous']=function(el){ui.sous=el.dataset.sous;render();};
+A['nouvelle-video']=function(){formVideo('');};
+A['modifier-video']=function(el){formVideo(el.dataset.id);};
+A['supprimer-video']=function(el){
+  var v=trouverVideo(el.dataset.id);
+  confirmer({titre:'Supprimer cette vidéo ?',texte:'Tu vas supprimer <strong>'+esc(v.titre)+'</strong>. Cette action est définitive.',oui:'Oui, supprimer',danger:true},function(){S.videos=S.videos.filter(function(x){return x.id!==v.id;});sauver();render();toast('Vidéo supprimée');});
+};
+A['video-deplacer']=function(el){
+  var v=trouverVideo(el.dataset.id),i=ETAPES.indexOf(v.etape)+Number(el.dataset.dir);
+  if(i<0||i>=ETAPES.length)return;v.etape=ETAPES[i];sauver();render();
+};
+A['copier-champ']=function(el){var c=trouver(el.dataset.id);var t=c[el.dataset.champ];if(!t){toast('Il n\'y a rien à copier pour l\'instant',{erreur:true});return;}copier(t,'Copié ✓');};
+A['idee-ajouter']=function(el){
+  var z=el.dataset.zone,ta=$('#nouvelle-'+z),t=ta.value.trim();
+  if(!t){toast('Écris d\'abord ton idée 🙂',{erreur:true});return;}
+  S.idees[z].push({id:uid(),texte:t});sauver();render();toast('Ajouté ✓');
+};
+A['idee-copier']=function(el){var it=S.idees[el.dataset.zone].filter(function(x){return x.id===el.dataset.id;})[0];copier(it.texte,'Copié ✓');};
+A['idee-modifier']=function(el){formIdee(el.dataset.zone,el.dataset.id);};
+A['idee-supprimer']=function(el){
+  var z=el.dataset.zone,id=el.dataset.id;
+  confirmer({titre:'Supprimer cet élément ?',texte:'Il sera définitivement supprimé de ta banque d\'idées.',oui:'Oui, supprimer',danger:true},function(){S.idees[z]=S.idees[z].filter(function(x){return x.id!==id;});sauver();render();});
+};
+A['lien-ajouter']=function(){formLien('');};
+A['lien-modifier']=function(el){formLien(el.dataset.id);};
+A['lien-supprimer']=function(el){
+  var id=el.dataset.id;
+  confirmer({titre:'Supprimer ce lien ?',texte:'Le lien rapide sera retiré (le site, lui, ne bouge pas).',oui:'Oui, supprimer',danger:true},function(){S.liens=S.liens.filter(function(x){return x.id!==id;});sauver();render();});
+};
+A['import-ajouter']=function(){importer('ajouter');};
+A['import-remplacer']=function(){
+  confirmer({titre:'Tout remplacer ?',texte:'Toutes tes collabs actuelles seront remplacées par celles du fichier. Pense à sauvegarder avant si tu as un doute.',oui:'Oui, tout remplacer',danger:true},function(){importer('remplacer');});
+};
+
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-action]');
+  if(el&&A[el.dataset.action]){A[el.dataset.action](el,e);}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal-fond').hidden)fermerModal();});
+
+/* ===================== CHAMPS (changements et saisie) ===================== */
+document.addEventListener('change',function(e){
+  var el=e.target.closest('[data-change]');if(!el)return;
+  var k=el.dataset.change,c;
+  if(k==='statut'){c=trouver(el.dataset.id);majStatut(c,el.value);sauver();render();}
+  else if(k==='jours'){var n=Math.max(1,Math.min(90,parseInt(el.value,10)||5));S.reglages.joursRelance=n;sauver();render();}
+  else if(k==='plafond'){S.reglages.plafond=el.value===''?'':Math.max(0,Number(el.value));sauver();render();}
+  else if(k==='annee'){ui.annee=Number(el.value);render();}
+  else if(k==='numfacture'){c=trouver(el.dataset.id);c.numFacture=el.value.trim();sauver();}
+  else if(k==='filtre'){ui.filtre[el.dataset.nom]=el.value;if(ui.tab==='collabs')majResultats();}
+  else if(k==='brief-choix'){ui.briefId=el.value;render();}
+  else if(k==='insta'){var z=$('#chk-insta');if(z)z.hidden=!el.checked;if(el.dataset.id){var v=trouverVideo(el.dataset.id);if(v){v.instagram=el.checked;sauver();render();}}}
+  else if(k==='chk'){if(el.dataset.id){var v2=trouverVideo(el.dataset.id);if(v2){v2.checks=v2.checks||{};v2.checks[el.dataset.cle]=el.checked;sauver();}}}
+});
+document.addEventListener('input',function(e){
+  var el=e.target.closest('[data-input]');if(!el)return;
+  var k=el.dataset.input;
+  if(k==='recherche'){ui.filtre.q=el.value;majResultats();}
+  else if(k==='modele'){S.modeles[Number(el.dataset.idx)].texte=el.value;sauver();}
+  else if(k==='brief'||k==='script'){trouver(el.dataset.id)[k]=el.value;sauver();}
+});
+document.addEventListener('submit',function(e){
+  var f=e.target.closest('[data-form]');if(!f)return;
+  e.preventDefault();
+  var k=f.dataset.form;
+  if(k==='collab')enregistrerCollab(f);
+  else if(k==='video')enregistrerVideo(f);
+  else if(k==='lien')enregistrerLien(f);
+  else if(k==='idee'){
+    var it=S.idees[f.dataset.zone].filter(function(x){return x.id===f.dataset.id;})[0];
+    it.texte=String(new FormData(f).get('texte')||'').trim()||it.texte;sauver();fermerModal();render();toast('Modifié ✓');
+  }
+});
+
+/* Fichiers CSV et JSON */
+$('#file-csv').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;
+  lireFichierTexte(f,function(txt){
+    var r=analyserCSV(txt);
+    if(r.erreur){toast(r.erreur,{erreur:true});return;}
+    if(!r.items.length){toast('Aucune collab trouvée dans ce fichier (la colonne Marque est vide ?).',{erreur:true});return;}
+    ui.importEnAttente=r.items;
+    ouvrirModal('<h3>📥 Importer mon CSV</h3><p>J\'ai trouvé <strong>'+r.items.length+' collab'+(r.items.length>1?'s':'')+'</strong>'+(r.ignorees?' ('+pluriel(r.ignorees,'ligne')+' sans marque ignorée'+(r.ignorees>1?'s':'')+')':'')+'. Que veux-tu faire ?</p><div class="aide" style="margin:10px 0">« Ajouter » garde tout ce que tu as déjà : si une collab existe déjà (même marque et même date de demande), elle est simplement mise à jour.</div><div class="modal-actions" style="flex-direction:column"><button class="btn btn-principal btn-gros" data-action="import-ajouter">➕ Ajouter / mettre à jour</button><button class="btn btn-gros btn-danger" data-action="import-remplacer">♻️ Tout remplacer par ce fichier</button><button class="btn btn-gros" data-action="fermer-modal">Annuler</button></div>');
+  });
+});
+$('#file-json').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;
+  lireFichierTexte(f,restaurerJSON);
+});
+
+/* Glisser-déposer (ordinateur) */
+var glisse=null;
+document.addEventListener('dragstart',function(e){
+  var f=e.target.closest&&e.target.closest('.fiche');if(!f)return;
+  glisse={id:f.dataset.id,vid:f.dataset.vid};
+  try{e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move';}catch(x){}
+});
+document.addEventListener('dragover',function(e){
+  var col=e.target.closest&&e.target.closest('.colonne');
+  if(col&&glisse){e.preventDefault();$$('.colonne.survol').forEach(function(x){if(x!==col)x.classList.remove('survol');});col.classList.add('survol');}
+});
+document.addEventListener('dragend',function(){glisse=null;$$('.colonne.survol').forEach(function(x){x.classList.remove('survol');});});
+document.addEventListener('drop',function(e){
+  var col=e.target.closest&&e.target.closest('.colonne');
+  if(!col||!glisse)return;
+  e.preventDefault();
+  if(glisse.id&&col.dataset.col){majStatut(trouver(glisse.id),col.dataset.col);}
+  else if(glisse.vid&&col.dataset.vcol){trouverVideo(glisse.vid).etape=col.dataset.vcol;}
+  glisse=null;sauver();render();
+});
+
+/* ===================== DÉMARRAGE ===================== */
+(function(){
+  var h=(location.hash||'').replace('#','');
+  if(['accueil','collabs','contenus','gestion'].indexOf(h)>-1)ui.tab=h;
+  render();
+})();
+window.addEventListener('hashchange',function(){
+  var h=(location.hash||'').replace('#','');
+  if(['accueil','collabs','contenus','gestion'].indexOf(h)>-1&&h!==ui.tab){ui.tab=h;render();}
+});
+})();
+</script>
+</body>
+</html>
