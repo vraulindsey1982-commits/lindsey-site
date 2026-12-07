@@ -41,12 +41,13 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('visible');
   });
-}, { threshold: 0.12 });
+}, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Suivi GA4 / GTM des demandes de devis envoyées
 function trackLead() {
+  if (!window.consentGranted) return;
   const formType = location.pathname.includes('secretaire') ? 'secretariat' : 'ugc';
   if (typeof window.gtag === 'function') {
     gtag('event', 'generate_lead', { form_type: formType, page_path: location.pathname });
@@ -60,17 +61,35 @@ if (form) {
   const successMsg = document.getElementById("form-success");
   form.addEventListener("submit", async function(e) {
     e.preventDefault();
-    const response = await fetch(form.action, {
-      method: form.method,
-      body: new FormData(form),
-      headers: { "Accept": "application/json" }
-    });
-    if (response.ok) {
+    const button = form.querySelector('[type="submit"]');
+    const label = button.textContent;
+    let errorMsg = form.querySelector(".form-error");
+    if (!errorMsg) {
+      errorMsg = document.createElement("p");
+      errorMsg.className = "form-error";
+      errorMsg.setAttribute("role", "alert");
+      errorMsg.style.cssText = "margin:0;font-weight:600;color:#8a2f24";
+      button.after(errorMsg);
+    }
+    errorMsg.textContent = "";
+    successMsg.style.display = "none";
+    button.disabled = true;
+    button.textContent = "Envoi en cours…";
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error(response.status);
       form.reset();
       successMsg.style.display = "block";
       trackLead();
-    } else {
-      alert("Oops… il y a un problème. Réessaie !");
+    } catch (error) {
+      errorMsg.textContent = "Votre demande n'est pas partie. Vérifiez votre connexion puis réessayez, ou écrivez-moi à contact@lindsey-ugc.fr.";
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
     }
   });
 }
@@ -105,7 +124,10 @@ if (igGrid) {
       }
     });
   }, { rootMargin: '200px' });
-  igObserver.observe(igGrid);
+  // Instagram dépose des cookies : rien n'est chargé sans accord
+  const startIg = () => igObserver.observe(igGrid);
+  if (window.consentGranted) startIg();
+  else document.addEventListener('consent-granted', startIg, { once: true });
 }
 
 // Vidéos du portfolio : chargées et lancées seulement quand elles
@@ -144,3 +166,10 @@ if (burger) {
     });
   });
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !burger || !navHeader.classList.contains('nav-open')) return;
+  navHeader.classList.remove('nav-open');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.focus();
+});

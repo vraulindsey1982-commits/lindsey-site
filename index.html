@@ -2,15 +2,17 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <script src="/consent.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Google Tag Manager (chargé à la première interaction pour préserver le score PageSpeed) -->
   <script>
     (function(){
       function loadGTM(){
-        if (window._gtmLoaded) return;
+        if (!window.consentGranted || window._gtmLoaded) return;
         window._gtmLoaded = true;
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-K4MLN5H4');
       }
+      window.loadGTM = loadGTM;
       ['click','scroll','touchstart','keydown','mousemove'].forEach(function(e){
         document.addEventListener(e, loadGTM, {once: true, passive: true});
       });
@@ -24,7 +26,6 @@
   <title>Créatrice UGC beauté &amp; lifestyle en France | Lindsey</title>
   <meta name="description" content="Vidéos UGC en français pour marques beauté et lifestyle : face cam, démonstration et unboxing, livrées prêtes pour vos réseaux et publicités. Portfolio et devis.">
 
-  <meta name="keywords" content="Lindsey UGC, créatrice UGC France, Lindsey créatrice UGC, UGC TikTok, UGC Instagram, contenu marque, UGC beauté, UGC lifestyle, contenu UGC mode lifestyle, UGC santé bien-être, community manager freelance, secrétaire indépendante freelance, créateur contenu freelance" />
   <meta name="author" content="Lindsey Créative Studio" />
 
   <!-- Préchargement image hero WebP -->
@@ -34,8 +35,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.lindsey-ugc.fr/" />
-  <meta property="og:title" content="Lindsey UGC | Créatrice de Contenu France | TikTok & Instagram" />
-  <meta property="og:description" content="Bonjour, moi c'est Lindsey, créatrice UGC France spécialisée en vidéos TikTok & Instagram pour marques beauté, lifestyle et food. Contenu authentique, ads ready, livraison rapide." />
+  <meta property="og:title" content="Créatrice UGC beauté &amp; lifestyle en France | Lindsey" />
+  <meta property="og:description" content="Vidéos UGC en français pour marques beauté et lifestyle : face cam, démonstration et unboxing, livrées prêtes pour vos réseaux et publicités. Portfolio et devis." />
   <meta property="og:image" content="https://www.lindsey-ugc.fr/affiche-lindsey-2.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -51,7 +52,8 @@
   <link rel="me" href="https://www.tiktok.com/@lindsey.ugc.fr" />
 
   <link rel="stylesheet" href="style-v2.min.css" />
-  <style>.eyebrow{color:#c47f79}.burger span{width:22px}@media(max-width:850px){h1{font-size:2.4rem}}</style>
+  <style>.eyebrow{color:var(--rose-text)}.burger span{width:22px}@media(max-width:850px){h1{font-size:2.4rem}}</style>
+  <style>.hero-brands{font-size:14px!important;margin:8px 0 24px}.hero-brands strong{color:var(--black)}.hero-videos{padding-top:24px}.hero-videos h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:20px}.hero-video-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.hero-video-row figure{margin:0}.hero-video-row video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#111}.hero-video-row figcaption{margin-top:10px;font-weight:700;font-size:.95rem}.hero-video-row figcaption a{display:inline-block;padding:6px 0;color:var(--rose-text)}section[id],#droits,#formules{scroll-margin-top:80px}.contact form label{font-weight:700;margin-bottom:-8px}.contact form input,.contact form textarea{border-color:#8f817b}.contact-direct a{color:var(--rose-text);font-weight:700}.btn:disabled{opacity:.7;cursor:progress}.price-note{margin:20px 0 0;font-size:1rem}.price-note a{color:var(--rose-text);font-weight:700}.formules-block summary{cursor:pointer;padding:18px 22px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none}.formules-block summary::-webkit-details-marker{display:none}.formules-block summary h3{margin:0}.formules-block summary::after{content:"+";font-size:1.6rem}.formules-block[open] summary::after{content:"\2212"}.formules-block[open] summary{margin-bottom:16px}@media(max-width:850px){.nav{position:sticky;top:0}.hero .hero-card{order:2}.hero-video-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.hero-video-row figure{scroll-snap-align:start}}</style>
 
   <script type="application/ld+json">
   {
@@ -159,7 +161,7 @@
         "name": "Qu'est-ce qu'une créatrice UGC ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Une créatrice UGC (User Generated Content) crée des vidéos et photos authentiques pour des marques, dans le style du contenu créé par de vraies personnes. Ce contenu est utilisé en publicité TikTok, Instagram ou Facebook car il performe bien mieux que les pubs classiques."
+          "text": "Une créatrice UGC (User Generated Content), aussi appelée créatrice de contenu UGC ou UGC creator, crée des vidéos et photos authentiques pour des marques, dans le style du contenu créé par de vraies personnes. Ce contenu est utilisé en publicité TikTok, Instagram ou Facebook car il performe bien mieux que les pubs classiques."
         }
       },
       {
@@ -167,23 +169,23 @@
         "name": "Comment se déroule une collaboration UGC ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Vous envoyez votre brief (produit, ton, format souhaité). Lindsey crée les vidéos UGC avec du matériel professionnel (DJI Osmo Pocket 3, drone DJI Neo, Samsung S25 Ultra). Vous recevez les fichiers prêts à l'emploi sous 5 à 7 jours ouvrés."
+          "text": "Vous m'envoyez votre brief (produit, ton, format souhaité). Je crée les vidéos UGC depuis chez moi avec mon matériel professionnel (DJI Osmo Pocket 3, drone DJI Neo, Samsung S25 Ultra). Vous recevez les fichiers prêts à l'emploi sous 5 à 7 jours ouvrés."
         }
       },
       {
         "@type": "Question",
-        "name": "Quels types de vidéos UGC propose Lindsey ?",
+        "name": "Quels types de vidéos UGC proposez-vous ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Vidéos face cam, unboxing, démonstration produit, lifestyle et food content. Tous les formats sont adaptés aux codes TikTok et Instagram Reels, et aux formats publicitaires Meta Ads et TikTok Ads."
+          "text": "Je réalise des vidéos face cam, unboxing, démonstration produit, lifestyle et food content. Tous les formats sont adaptés aux codes TikTok et Instagram Reels, et aux formats publicitaires Meta Ads et TikTok Ads."
         }
       },
       {
         "@type": "Question",
-        "name": "Dans quelles niches la créatrice UGC Lindsey travaille-t-elle ?",
+        "name": "Dans quelles niches travaillez-vous ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Lindsey est spécialisée dans 4 niches : beauté & skincare, contenu UGC mode lifestyle, food & boissons, et santé & bien-être."
+          "text": "Je suis spécialisée dans 4 niches : beauté & skincare, contenu UGC mode lifestyle, food & boissons, et santé & bien-être. Ces domaines correspondent à mes centres d'intérêt et garantissent un contenu UGC naturel et authentique."
         }
       },
       {
@@ -191,7 +193,7 @@
         "name": "Combien coûte une vidéo UGC ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Une vidéo UGC coûte 110 €. Les packs sont à 300 € les 3 vidéos et 475 € les 5 vidéos, ou une formule sur-mesure sur devis avec gestion des réseaux sociaux. Les droits publicité sont en supplément : +40 € par vidéo pour 3 mois, +70 € pour 6 mois, +120 € pour 12 mois."
+          "text": "Une vidéo UGC coûte 110 €. Pour plusieurs contenus, les packs sont à 300 € les 3 vidéos et 475 € les 5 vidéos, ou une formule sur-mesure sur devis avec gestion des réseaux sociaux. Les droits publicité sont en supplément : +40 € par vidéo pour 3 mois, +70 € pour 6 mois, +120 € pour 12 mois."
         }
       },
       {
@@ -199,7 +201,7 @@
         "name": "Puis-je utiliser le contenu en publicité payante (Meta Ads, TikTok Ads) ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Oui. Tout le contenu livré par Lindsey est ads ready : format vertical 9:16, prêt à être diffusé en publicité payante sur Meta Ads (Facebook et Instagram) et TikTok Ads, sans modification supplémentaire. Les droits publicité sont en option, pour 3, 6 ou 12 mois, sur tous les canaux digitaux (Meta Ads, TikTok Ads, YouTube, Pinterest, Google…) en France. Ils sont renouvelables sur devis."
+          "text": "Oui. Tout le contenu que je livre est ads ready : format vertical 9:16, prêt à être diffusé en publicité payante sur Meta Ads (Facebook et Instagram) et TikTok Ads, sans modification supplémentaire. Les droits publicité sont en option, pour 3, 6 ou 12 mois, sur tous les canaux digitaux (Meta Ads, TikTok Ads, YouTube, Pinterest, Google…) en France. Ils sont renouvelables sur devis."
         }
       },
       {
@@ -207,15 +209,15 @@
         "name": "Quelle est la différence entre UGC et influenceur ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Une créatrice UGC crée du contenu que la marque possède et diffuse où elle veut (site, publicité, réseaux), sans le publier sur ses propres comptes. Un influenceur publie sur sa communauté et vend son audience. L'UGC est généralement moins cher, plus flexible et pensé pour la publicité payante. Si vous souhaitez aussi une publication sur les comptes de Lindsey, c'est une formule séparée, sur devis."
+          "text": "Une créatrice UGC crée du contenu que la marque possède et diffuse où elle veut (site, publicité, réseaux), sans le publier sur ses propres comptes. Un influenceur publie sur sa communauté et vend son audience. L'UGC est généralement moins cher, plus flexible et pensé pour la publicité payante. Si vous souhaitez aussi une publication sur mes comptes, c'est une formule séparée, sur devis."
         }
       },
       {
         "@type": "Question",
-        "name": "Avec quelles marques Lindsey a-t-elle déjà travaillé ?",
+        "name": "Avec quelles marques avez-vous déjà travaillé ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Lindsey a créé du contenu pour des marques comme Kärcher, Vichy, Lacoste, Luminette et Air Up, entre autres (missions UGC et collaborations en gifting), dans les niches beauté, lifestyle, food et bien-être."
+          "text": "J'ai créé du contenu pour des marques comme Kärcher, Vichy, Lacoste, Luminette et Air Up, entre autres (missions UGC et collaborations en gifting), dans les niches beauté, lifestyle, food et bien-être."
         }
       }
     ]
@@ -227,7 +229,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     function loadGA() {
-      if (window._gaLoaded) return;
+      if (!window.consentGranted || window._gaLoaded) return;
       window._gaLoaded = true;
       var s = document.createElement('script');
       s.async = true;
@@ -242,10 +244,11 @@
       document.addEventListener(e, loadGA, {once: true, passive: true});
     });
   </script>
+  <style>#tarifs .card p{font-size:2rem;margin-bottom:6px}#tarifs .card span{display:block}.card-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}.checks{display:grid;gap:14px}#portfolio p a,.faq-item p a,.instagram-media a{color:var(--rose-text)!important;font-weight:600}#offre>p,.faq-item p,#contact>p{max-width:68ch!important}.burger{min-width:44px;min-height:44px;align-items:center}.nav .nav-cta{min-height:44px;display:none}@media(max-width:850px){.nav .nav-cta{display:inline-flex;align-items:center}.nav{padding:12px 16px;gap:8px}.nav .brand{font-size:1.05rem}}.blog-read-more,.offer-link,.social-links a,footer p a,footer .consent-link{display:inline-block;padding-top:12px;padding-bottom:12px}</style>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4MLN5H4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#top">Aller au contenu principal</a>
   <header class="nav">
     <a class="brand" href="#top">Lindsey Créative Studio</a>
@@ -272,8 +275,6 @@
             <img src="affiche-lindsey-2.jpeg" alt="Affiche Lindsey Créative Studio" class="phone-image" width="270" height="480" fetchpriority="high" decoding="sync">
           </picture>
         </div>
-        <div class="floating one">Ads ready</div>
-        <div class="floating two">Authentique</div>
       </div>
 
       <div class="hero-copy">
@@ -285,30 +286,47 @@
           Je réalise des vidéos et photos UGC en français pour les marques qui veulent présenter leurs produits avec naturel. Face cam, démonstration, unboxing ou mise en situation : nous choisissons le format selon votre brief et le canal de diffusion.
         </p>
 
-        <p>
-          Basée en <a href="creatrice-ugc-lorraine.html" style="color:#c47f79; font-weight:600;">Lorraine</a>, je travaille à distance avec les marques partout en France. Vous cherchez du contenu à publier sur vos propres réseaux ou à utiliser en publicité ? Parlons de votre projet.
-        </p>
+        <div class="actions">
+          <a href="#contact" class="btn primary">Demander un devis</a>
+          <a href="portfolio.html" class="btn secondary">Voir le portfolio</a>
+        </div>
 
         <p class="proof">Plus de 50 vidéos créées · 14 800 abonnés Instagram · Réponse sous 24 h</p>
+        <p class="hero-brands"><strong>Missions UGC et gifting :</strong> Kärcher · Vichy · Lacoste · Luminette · Air Up</p>
 
-        <div class="actions">
-          <a href="portfolio.html" class="btn secondary">Voir le portfolio</a>
-          <a href="#contact" class="btn primary">Demander un devis</a>
-        </div>
+        <p>
+          Basée en <a href="creatrice-ugc-lorraine.html" style="color:var(--rose-text); font-weight:600;">Lorraine</a>, je travaille à distance avec les marques partout en France. Vous cherchez du contenu à publier sur vos propres réseaux ou à utiliser en publicité ? Parlons de votre projet.
+        </p>
       </div>
     </section>
 
-    <section class="stats reveal">
-      <div><strong>24-48h</strong><span>Réponse rapide</span></div>
-      <div><strong>4 niches</strong><span>Beauté, food, lifestyle, bien-être</span></div>
-      <div><strong>100%</strong><span>Contenu sur-mesure</span></div>
+    <section id="videos" class="section hero-videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Des vidéos que j'ai tournées</h2>
+      <div class="hero-video-row">
+        <figure>
+          <video src="rougealevregivenchy.mp4" poster="givenchy-couverture.jpg" controls playsinline preload="none" width="270" height="480" aria-label="Vidéo UGC : Rouge à lèvres Givenchy"></video>
+          <figcaption><a href="video-ugc-rouge-levre-givenchy.html">Rouge à lèvres Givenchy</a></figcaption>
+        </figure>
+        <figure>
+          <video src="eucerin.mp4" poster="eucerin-couverture.jpg" controls playsinline preload="none" width="270" height="480" aria-label="Vidéo UGC : Soins Eucerin"></video>
+          <figcaption><a href="video-ugc-eucerin.html">Soins Eucerin</a></figcaption>
+        </figure>
+        <figure>
+          <video src="karcher.mp4" poster="karcher-couverture.jpg" controls playsinline preload="none" width="270" height="480" aria-label="Vidéo UGC : Unboxing Kärcher WV2"></video>
+          <figcaption><a href="video-ugc-karcher.html">Unboxing Kärcher WV2</a></figcaption>
+        </figure>
+        <figure>
+          <video src="luminettesite.mp4" poster="luminette-couverture.jpg" controls playsinline preload="none" width="270" height="480" aria-label="Vidéo UGC : Lunettes Luminette"></video>
+          <figcaption><a href="video-ugc-luminette.html">Lunettes Luminette</a></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="offre" class="section reveal">
       <p class="eyebrow">Ce que je crée</p>
-      <h2>Des vidéos UGC prêtes pour vos réseaux sociaux et publicités</h2>
+      <h2>Du contenu UGC vidéo prêt pour vos réseaux sociaux et publicités</h2>
       <p style="max-width:720px;">
-        Une vidéo UGC ressemble à un vrai témoignage, filmé par une vraie personne : c'est ce qui la rend crédible aux yeux de votre audience. Je les tourne en français et je vous les livre prêtes à publier sur vos comptes, sur votre site ou en publicité Meta Ads et TikTok Ads.
+        Une vidéo UGC ressemble à un vrai témoignage, filmé par une vraie personne : c'est ce qui la rend crédible aux yeux de votre audience. Je les tourne en français et je vous les livre prêtes à publier sur vos comptes, sur votre site ou en publicité Meta Ads et TikTok Ads. Pour aller plus loin : <a href="/blog/contenu-ugc-c-est-quoi" style="color:var(--rose-text); font-weight:600;">le contenu UGC, c'est quoi ?</a> et <a href="/blog/ugc-creator" style="color:var(--rose-text); font-weight:600;">comment trouver un UGC creator pour votre marque</a>.
       </p>
 
       <div class="checks">
@@ -317,30 +335,13 @@
         <p>✓ Approche authentique, pensée pour inspirer confiance envers votre produit</p>
         <p>✓ Livraison rapide, claire et professionnelle</p>
       </div>
-
-      <div class="cards results-cards">
-        <div class="card">
-          <h3>Accroche soignée</h3>
-          <p>Des vidéos construites pour capter l'attention dès les 3 premières secondes</p>
-        </div>
-
-        <div class="card">
-          <h3>Ads ready</h3>
-          <p>Formats adaptés à TikTok Ads, Instagram & Meta Ads, livrés prêts à être utilisés en publicité</p>
-        </div>
-
-        <div class="card">
-          <h3>Objectif conversion</h3>
-          <p>Un objectif créatif clair : transformer l'attention en envie d'acheter</p>
-        </div>
-      </div>
     </section>
 
     <section id="creation" class="section reveal">
       <p class="eyebrow">Formats</p>
       <h2>Création UGC beauté, skincare et lifestyle</h2>
       <p style="max-width:720px;">
-        Je crée des vidéos pour les marques beauté &amp; skincare, lifestyle, food &amp; boissons et santé &amp; bien-être. Trois formats couvrent l'essentiel des besoins. <a href="ugc-marques-beaute-lifestyle-food.html" style="color:#c47f79; font-weight:600;">Voir tous mes cas d'usage →</a>
+        Je crée des vidéos pour les marques beauté &amp; skincare, lifestyle, food &amp; boissons et santé &amp; bien-être. Trois formats couvrent l'essentiel des besoins. <a href="ugc-marques-beaute-lifestyle-food.html" style="color:var(--rose-text); font-weight:600;">Voir tous mes cas d'usage →</a>
       </p>
 
       <div class="format-list">
@@ -369,16 +370,7 @@
     <section id="portfolio" class="section reveal">
       <p class="eyebrow">Portfolio</p>
       <h2>Exemples de vidéos et collaborations</h2>
-      <p style="max-width:720px;">Missions UGC et collaborations en gifting pour des marques comme Kärcher, Vichy, Lacoste, Luminette ou Air Up. Le détail d'un projet est raconté dans <a href="etude-de-cas-ugc-luminette.html" style="color:#c47f79; font-weight:600;">l'étude de cas Luminette</a>.</p>
-
-      <div class="grid portfolio-grid">
-        <article>Face cam</article>
-        <article>Unboxing</article>
-        <article>Démo produit</article>
-        <article>Lifestyle</article>
-        <article>Food content</article>
-        <article>Ads courtes</article>
-      </div>
+      <p style="max-width:720px;">Missions UGC et collaborations en gifting pour des marques comme Kärcher, Vichy, Lacoste, Luminette ou Air Up. Le détail d'un projet est raconté dans <a href="etude-de-cas-ugc-luminette.html" style="color:var(--rose-text); font-weight:600;">l'étude de cas Luminette</a>.</p>
 
       <div class="photo-grid">
         <picture>
@@ -416,14 +408,14 @@
       <div id="reviews-rating" style="display:flex; visibility:hidden; align-items:center; gap:10px; margin-bottom:24px;">
         <span id="reviews-stars" style="color:#f5a623; font-size:22px;"></span>
         <strong id="reviews-score" style="font-size:20px;"></strong>
-        <span id="reviews-count" style="color:#888; font-size:14px;"></span>
+        <span id="reviews-count" style="color:var(--muted); font-size:14px;"></span>
       </div>
 
       <div id="reviews-container" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:24px;">
         <div style="background:#fff; border:1px solid #ede5e0; border-radius:14px; padding:20px;">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
             <span style="color:#f5a623;">★★★★★</span>
-            <span style="font-size:13px; color:#888;">· Google</span>
+            <span style="font-size:13px; color:var(--muted);">· Google</span>
           </div>
           <p style="margin:0; font-style:italic;">"Bonsoir à tous, je vous recommande à 100% Lindsey, elle est très professionnelle et de bon conseil. Elle est à votre écoute, personnellement je recommande vivement !"</p>
         </div>
@@ -431,7 +423,7 @@
         <div style="background:#fff; border:1px solid #ede5e0; border-radius:14px; padding:20px;">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
             <span style="color:#f5a623;">★★★★★</span>
-            <span style="font-size:13px; color:#888;">· Google</span>
+            <span style="font-size:13px; color:var(--muted);">· Google</span>
           </div>
           <p style="margin:0; font-style:italic;">"Contenu professionnel et authentique, elle comprend nos besoins. Je recommande."</p>
         </div>
@@ -439,7 +431,7 @@
         <div style="background:#fff; border:1px solid #ede5e0; border-radius:14px; padding:20px;">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
             <span style="color:#f5a623;">★★★★★</span>
-            <span style="font-size:13px; color:#888;">· Google</span>
+            <span style="font-size:13px; color:var(--muted);">· Google</span>
           </div>
           <p style="margin:0; font-style:italic;">"Personne très professionnelle, très à l'écoute, fait le maximum pour répondre aux attentes. Confiance à 100% !"</p>
         </div>
@@ -450,7 +442,7 @@
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
           <span style="color:#f5a623; font-size:18px;">★★★★★</span>
           <strong style="font-size:16px;">5/5</strong>
-          <span style="color:#888; font-size:13px;">· via Youdji · Juin 2026</span>
+          <span style="color:var(--muted); font-size:13px;">· via Youdji · Juin 2026</span>
         </div>
         <p style="margin:0 0 10px; font-weight:600;">Luma, Kahel</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:13px; color:#666;">
@@ -465,10 +457,10 @@
       <a href="https://www.facebook.com/lilitest54" target="_blank" rel="noopener" style="flex:1 1 280px; max-width:460px; background:#fff; border:1px solid #ede5e0; border-radius:14px; padding:20px 24px; text-decoration:none; color:inherit; display:block;">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
           <strong style="font-size:22px; color:#1877f2;">98 %</strong>
-          <span style="color:#888; font-size:13px;">· recommandent · Facebook · 49 avis</span>
+          <span style="color:var(--muted); font-size:13px;">· recommandent · Facebook · 49 avis</span>
         </div>
         <p style="margin:0 0 6px; font-weight:600;">Ma page Facebook lindsey.ugc.fr</p>
-        <p style="margin:0; font-size:13px; color:#c47f79; font-weight:700;">Lire les avis sur Facebook →</p>
+        <p style="margin:0; font-size:13px; color:var(--rose-text); font-weight:700;">Lire les avis sur Facebook →</p>
       </a>
       </div>
 
@@ -501,26 +493,32 @@
           <h3>Découverte</h3>
           <p>110€</p>
           <span>1 vidéo UGC, idéal pour tester</span>
+          <a class="card-cta" href="#contact">Demander un devis</a>
         </article>
 
         <article class="card featured">
           <h3>Croissance</h3>
           <p>300€</p>
           <span>3 vidéos UGC, pour alimenter vos réseaux</span>
+          <a class="card-cta" href="#contact">Demander un devis</a>
         </article>
 
         <article class="card">
           <h3>Performance</h3>
           <p>475€</p>
           <span>5 vidéos UGC, pour tester plusieurs angles en ads</span>
+          <a class="card-cta" href="#contact">Demander un devis</a>
         </article>
 
         <article class="card">
           <h3>Sur-mesure</h3>
           <p>Sur devis</p>
           <span>Stratégie + contenu + gestion réseaux</span>
+          <a class="card-cta" href="#contact">Demander un devis</a>
         </article>
       </div>
+
+      <p class="price-note">Usage organique inclus. Droits publicité en option : à partir de +40 € par vidéo pour 3 mois. <a href="#droits">Voir le détail des droits</a>.</p>
 
       <div id="droits" class="rights-box">
         <h3>Droits d'utilisation, en clair</h3>
@@ -536,11 +534,11 @@
       </div>
 
       <p style="margin-top:24px; color:var(--muted); font-size:.95rem;">
-        Autres options : photos produit +20 € les 3, +30 € les 5. Livraison express sous 48 à 72 h : +30 %. <a href="/blog/combien-coute-une-creatrice-ugc" style="color:#c47f79; font-weight:600;">Tous mes tarifs expliqués</a>.
+        Autres options : photos produit +20 € les 3, +30 € les 5. Livraison express sous 48 à 72 h : +30 %. <a href="/blog/combien-coute-une-creatrice-ugc" style="color:var(--rose-text); font-weight:600;">Tous mes tarifs expliqués</a>.
       </p>
 
-      <div id="formules" class="formules-block">
-        <h3>Création UGC ou publication sur mes comptes ?</h3>
+      <details id="formules" class="formules-block">
+        <summary><h3>Création UGC ou publication sur mes comptes ?</h3></summary>
         <p style="color:var(--muted); max-width:680px;">Ce sont deux prestations différentes. En UGC, je crée la vidéo et c'est vous qui la diffusez. En publication sponsorisée, je la publie moi-même auprès de ma communauté.</p>
       <div class="offer-compare">
           <article class="offer-col">
@@ -572,7 +570,7 @@
             <a href="#contact" class="offer-link">Demander un devis →</a>
           </article>
         </div>
-      </div>
+      </details>
 
       <div style="text-align:center; margin-top:32px;">
         <a href="#contact" class="btn primary">Recevoir mon devis personnalisé</a>
@@ -587,7 +585,7 @@
           <source srcset="lindsey-portrait.webp" type="image/webp">
           <img src="lindsey-portrait.png" alt="Lindsey, créatrice UGC France" class="portrait-circle" width="220" height="220" loading="lazy" decoding="async">
         </picture>
-        <p>Basée en <a href="creatrice-ugc-lorraine.html" style="color:#c47f79; font-weight:600;">Lorraine</a>, je suis créatrice UGC professionnelle depuis <strong>2026</strong>, avec une expérience des tests et contenus produits depuis <strong>2014</strong> : en gifting, j'ai appris à mettre en valeur les produits avec authenticité.</p>
+        <p>Basée en <a href="creatrice-ugc-lorraine.html" style="color:var(--rose-text); font-weight:600;">Lorraine</a>, je suis créatrice UGC professionnelle depuis <strong>2026</strong>, avec une expérience des tests et contenus produits depuis <strong>2014</strong> : en gifting, j'ai appris à mettre en valeur les produits avec authenticité.</p>
         <p>Ce qui m'a poussée à me lancer ? L'amour de la mise en scène et la chance d'avoir <strong>3 enfants</strong> qui rendent mes contenus lifestyle encore plus vrais, plus humains.</p>
         <p>Ce qui me différencie ? <strong>L'authenticité.</strong> Pas de faux-semblants, juste du contenu qui ressemble à la vraie vie, pensé pour donner confiance à vos clients.</p>
 
@@ -632,6 +630,8 @@
       <h3 style="margin-top:48px; text-align:center;">Mes derniers posts</h3>
       <p style="text-align:center; font-size:1.4rem; font-weight:900; color:var(--rose-text); margin:0 0 10px;">🔥 Près de 100 000 vues sur l'un de mes reels</p>
 
+      <p class="ig-consent-note">Les publications s'affichent ici si vous acceptez les cookies. <button type="button" data-consent-open>Modifier mon choix</button></p>
+
       <div class="instagram-embed-grid" style="margin-top:20px;">
         <!-- Reel best-of, ~100k vues : à garder affiché en permanence même après les prochaines mises à jour -->
         <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DaDomAPCbwV/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:400px; min-width:280px; width:100%;">
@@ -646,99 +646,7 @@
           <div style="padding:16px;"><a href="https://www.instagram.com/reel/Dew5N_Dh1od/" style="background:#FFFFFF; line-height:0; padding:0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></div>
         </blockquote>
 
-        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DehZGvehn2Y/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:400px; min-width:280px; width:100%;">
-          <div style="padding:16px;"><a href="https://www.instagram.com/reel/DehZGvehn2Y/" style="background:#FFFFFF; line-height:0; padding:0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></div>
-        </blockquote>
-
-        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DeZ2GTCuk7J/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:400px; min-width:280px; width:100%;">
-          <div style="padding:16px;"><a href="https://www.instagram.com/reel/DeZ2GTCuk7J/" style="background:#FFFFFF; line-height:0; padding:0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></div>
-        </blockquote>
-
-        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DeZpgmEOnRo/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:400px; min-width:280px; width:100%;">
-          <div style="padding:16px;"><a href="https://www.instagram.com/reel/DeZpgmEOnRo/" style="background:#FFFFFF; line-height:0; padding:0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></div>
-        </blockquote>
-
-        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DeP1G-qOSEw/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:400px; min-width:280px; width:100%;">
-          <div style="padding:16px;"><a href="https://www.instagram.com/reel/DeP1G-qOSEw/" style="background:#FFFFFF; line-height:0; padding:0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></div>
-        </blockquote>
-
-        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Dd9nN_EBDOO/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:16px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:400px; min-width:280px; width:100%;">
-          <div style="padding:16px;"><a href="https://www.instagram.com/reel/Dd9nN_EBDOO/" style="background:#FFFFFF; line-height:0; padding:0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></div>
-        </blockquote>
       </div>
-    </section>
-
-    <section class="section faq-section reveal">
-      <p class="eyebrow">FAQ</p>
-      <h2>Questions fréquentes des marques</h2>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary><h3>Qu'est-ce qu'une créatrice UGC ?</h3></summary>
-          <p>Une créatrice UGC (User Generated Content) crée des vidéos et photos authentiques pour des marques, dans le style du contenu créé par de vraies personnes. Ce contenu est utilisé en publicité TikTok, Instagram ou Facebook car il performe bien mieux que les pubs classiques.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Comment se déroule une collaboration UGC ?</h3></summary>
-          <p>Vous m'envoyez votre brief (produit, ton, format souhaité). Je crée les vidéos UGC depuis chez moi avec mon matériel professionnel (DJI Osmo Pocket 3, drone DJI Neo, Samsung S25 Ultra). Vous recevez les fichiers prêts à l'emploi sous 5 à 7 jours ouvrés.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Quels types de vidéos UGC proposez-vous ?</h3></summary>
-          <p>Je réalise des vidéos face cam, unboxing, démonstration produit, lifestyle et food content. Tous les formats sont adaptés aux codes TikTok et Instagram Reels, et aux formats publicitaires Meta Ads et TikTok Ads.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Dans quelles niches travaillez-vous ?</h3></summary>
-          <p>Je suis spécialisée dans 4 niches : beauté & skincare, contenu UGC mode lifestyle, food & boissons, et santé & bien-être. Ces domaines correspondent à mes centres d'intérêt et garantissent un contenu UGC naturel et authentique.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Combien coûte une vidéo UGC ?</h3></summary>
-          <p>Une vidéo UGC coûte 110 €. Pour plusieurs contenus, les packs sont à 300 € les 3 vidéos et 475 € les 5 vidéos, ou une formule sur-mesure sur devis avec gestion des réseaux sociaux. Les droits publicité sont en supplément : +40 € par vidéo pour 3 mois, +70 € pour 6 mois, +120 € pour 12 mois. <a href="/blog/combien-coute-une-creatrice-ugc">Tous mes tarifs en détail</a>.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Puis-je utiliser le contenu en publicité payante (Meta Ads, TikTok Ads) ?</h3></summary>
-          <p>Oui. Tout le contenu que je livre est ads ready : format vertical 9:16, prêt à être diffusé en publicité payante sur Meta Ads (Facebook et Instagram) et TikTok Ads, sans modification supplémentaire. Les droits publicité sont en option, pour 3, 6 ou 12 mois, sur tous les canaux digitaux (Meta Ads, TikTok Ads, YouTube, Pinterest, Google…) en France. Ils sont renouvelables sur devis.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Quelle est la différence entre UGC et influenceur ?</h3></summary>
-          <p>Une créatrice UGC crée du contenu que la marque possède et diffuse où elle veut (site, publicité, réseaux), sans le publier sur ses propres comptes. Un influenceur publie sur sa communauté et vend son audience. L'UGC est généralement moins cher, plus flexible et pensé pour la publicité payante. Si vous souhaitez aussi une publication sur mes comptes, c'est <a href="#formules">une formule séparée</a>, sur devis.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary><h3>Avec quelles marques as-tu déjà travaillé ?</h3></summary>
-          <p>J'ai créé du contenu pour des marques comme Kärcher, Vichy, Lacoste, Luminette et Air Up, entre autres (missions UGC et collaborations en gifting), dans les niches beauté, lifestyle, food et bien-être. <a href="portfolio.html" style="color:#c47f79; font-weight:600;">Voir mes réalisations →</a></p>
-        </details>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact reveal">
-      <p class="eyebrow">Contact</p>
-      <h2>Parlons de votre projet UGC</h2>
-      <p>Expliquez-moi votre projet, votre produit et vos objectifs. Je vous réponds rapidement avec une proposition adaptée.</p>
-
-      <form action="https://formspree.io/f/mrernnyw" method="POST" id="contact-form">
-        <label class="sr-only" for="contact-nom">Votre nom</label>
-        <input id="contact-nom" name="nom" placeholder="Votre nom" required />
-
-        <label class="sr-only" for="contact-email">Votre email</label>
-        <input id="contact-email" type="email" name="email" placeholder="Votre email" required />
-
-        <label class="sr-only" for="contact-marque">Nom de votre marque</label>
-        <input id="contact-marque" name="marque" placeholder="Nom de votre marque" />
-
-        <label class="sr-only" for="contact-besoin">Votre besoin</label>
-        <textarea id="contact-besoin" name="besoin" placeholder="Votre besoin : vidéo, photo, pack, gestion réseaux sociaux, délai..." required></textarea>
-
-        <button type="submit" class="btn primary">Envoyer ma demande</button>
-
-        <p id="form-success" style="display:none; margin-top:15px; font-weight:600;">
-          ✅ Merci ! Je vous réponds sous 24h.
-        </p>
-      </form>
     </section>
 
     <section class="section reveal">
@@ -798,27 +706,101 @@
     <section id="autres-services" class="section reveal">
       <p class="eyebrow">Autres services</p>
       <h2>Besoin d'un coup de main au-delà de l'UGC ?</h2>
-      <p style="color:var(--muted); max-width:640px;">En complément de mes vidéos UGC, je propose aussi ces prestations. <a href="services.html" style="color:#c47f79; font-weight:600;">Tous les détails sur la page Services</a>.</p>
+      <p style="color:var(--muted); max-width:640px;">En complément de mes vidéos UGC, je propose aussi ces prestations. <a href="services.html" style="color:var(--rose-text); font-weight:600;">Tous les détails sur la page Services</a>.</p>
 
       <div class="cards">
         <article class="card">
           <h3>Community management</h3>
           <p>Dès 250€ / mois</p>
-          <span>Gestion Instagram et Facebook : contenus, planification, animation. <a href="community-manager-freelance.html" style="color:#c47f79;">En savoir plus</a></span>
+          <span>Gestion Instagram et Facebook : contenus, planification, animation. <a href="community-manager-freelance.html" style="color:#7d2e23;">En savoir plus</a></span>
         </article>
 
         <article class="card">
           <h3>Secrétariat à distance</h3>
           <p>Dès 25€ / heure</p>
-          <span>Saisie, devis, factures et courriers pour artisans et TPE. <a href="secretaire-independante-nancy.html" style="color:#c47f79;">En savoir plus</a></span>
+          <span>Saisie, devis, factures et courriers pour artisans et TPE. <a href="secretaire-independante-nancy.html" style="color:#7d2e23;">En savoir plus</a></span>
         </article>
 
         <article class="card">
-          <h3>Site web <span style="font-size:12px; font-weight:400; color:#999;">(partenaire)</span></h3>
+          <h3>Site web <span style="font-size:12px; font-weight:400; color:#4a3a38;">(partenaire)</span></h3>
           <p>Dès 400€</p>
-          <span>Création de site internet avec <a href="https://lartisan-web.fr" target="_blank" rel="noopener" style="color:#c47f79;">L'Artisan Web</a></span>
+          <span>Création de site internet avec <a href="https://lartisan-web.fr" target="_blank" rel="noopener" style="color:#7d2e23;">L'Artisan Web</a></span>
         </article>
       </div>
+    </section>
+
+    <section class="section faq-section reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions fréquentes des marques</h2>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><h3>Qu'est-ce qu'une créatrice UGC ?</h3></summary>
+          <p>Une créatrice UGC (User Generated Content), aussi appelée créatrice de contenu UGC ou UGC creator, crée des vidéos et photos authentiques pour des marques, dans le style du contenu créé par de vraies personnes. Ce contenu est utilisé en publicité TikTok, Instagram ou Facebook car il performe bien mieux que les pubs classiques.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Comment se déroule une collaboration UGC ?</h3></summary>
+          <p>Vous m'envoyez votre brief (produit, ton, format souhaité). Je crée les vidéos UGC depuis chez moi avec mon matériel professionnel (DJI Osmo Pocket 3, drone DJI Neo, Samsung S25 Ultra). Vous recevez les fichiers prêts à l'emploi sous 5 à 7 jours ouvrés.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Quels types de vidéos UGC proposez-vous ?</h3></summary>
+          <p>Je réalise des vidéos face cam, unboxing, démonstration produit, lifestyle et food content. Tous les formats sont adaptés aux codes TikTok et Instagram Reels, et aux formats publicitaires Meta Ads et TikTok Ads.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Dans quelles niches travaillez-vous ?</h3></summary>
+          <p>Je suis spécialisée dans 4 niches : beauté & skincare, contenu UGC mode lifestyle, food & boissons, et santé & bien-être. Ces domaines correspondent à mes centres d'intérêt et garantissent un contenu UGC naturel et authentique.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Combien coûte une vidéo UGC ?</h3></summary>
+          <p>Une vidéo UGC coûte 110 €. Pour plusieurs contenus, les packs sont à 300 € les 3 vidéos et 475 € les 5 vidéos, ou une formule sur-mesure sur devis avec gestion des réseaux sociaux. Les droits publicité sont en supplément : +40 € par vidéo pour 3 mois, +70 € pour 6 mois, +120 € pour 12 mois. <a href="/blog/combien-coute-une-creatrice-ugc">Tous mes tarifs en détail</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Puis-je utiliser le contenu en publicité payante (Meta Ads, TikTok Ads) ?</h3></summary>
+          <p>Oui. Tout le contenu que je livre est ads ready : format vertical 9:16, prêt à être diffusé en publicité payante sur Meta Ads (Facebook et Instagram) et TikTok Ads, sans modification supplémentaire. Les droits publicité sont en option, pour 3, 6 ou 12 mois, sur tous les canaux digitaux (Meta Ads, TikTok Ads, YouTube, Pinterest, Google…) en France. Ils sont renouvelables sur devis.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Quelle est la différence entre UGC et influenceur ?</h3></summary>
+          <p>Une créatrice UGC crée du contenu que la marque possède et diffuse où elle veut (site, publicité, réseaux), sans le publier sur ses propres comptes. Un influenceur publie sur sa communauté et vend son audience. L'UGC est généralement moins cher, plus flexible et pensé pour la publicité payante. Si vous souhaitez aussi une publication sur mes comptes, c'est <a href="#formules">une formule séparée</a>, sur devis.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary><h3>Avec quelles marques avez-vous déjà travaillé ?</h3></summary>
+          <p>J'ai créé du contenu pour des marques comme Kärcher, Vichy, Lacoste, Luminette et Air Up, entre autres (missions UGC et collaborations en gifting), dans les niches beauté, lifestyle, food et bien-être. <a href="portfolio.html" style="color:var(--rose-text); font-weight:600;">Voir mes réalisations →</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Parlons de votre projet UGC</h2>
+      <p>Expliquez-moi votre projet, votre produit et vos objectifs. Je vous réponds sous 24 h avec une proposition adaptée.</p>
+      <p class="contact-direct">Vous préférez écrire directement ? <a href="mailto:contact@lindsey-ugc.fr">contact@lindsey-ugc.fr</a></p>
+
+      <form action="https://formspree.io/f/mrernnyw" method="POST" id="contact-form">
+        <label for="contact-nom">Votre nom</label>
+        <input id="contact-nom" name="nom" autocomplete="name" required />
+
+        <label for="contact-email">Votre email</label>
+        <input id="contact-email" type="email" name="email" autocomplete="email" required />
+
+        <label for="contact-marque">Nom de votre marque (facultatif)</label>
+        <input id="contact-marque" name="marque" autocomplete="organization" />
+
+        <label for="contact-besoin">Votre besoin</label>
+        <textarea id="contact-besoin" name="besoin" placeholder="Vidéo, photo, pack, gestion des réseaux, délai…" required></textarea>
+
+        <button type="submit" class="btn primary">Envoyer ma demande</button>
+
+        <p id="form-success" role="status" style="display:none; margin-top:15px; font-weight:600;">
+          ✅ Merci ! Je vous réponds sous 24 h.
+        </p>
+      </form>
     </section>
   </main>
 
@@ -885,5 +867,21 @@
   <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 
+  <script>
+    (function () {
+      var d = document.getElementById('formules');
+      if (!d) return;
+      document.querySelectorAll('a[href="#formules"]').forEach(function (a) {
+        a.addEventListener('click', function () { d.open = true; });
+      });
+      if (location.hash === '#formules') d.open = true;
+    })();
+
+    document.addEventListener('play', function (e) {
+      document.querySelectorAll('.hero-video-row video').forEach(function (v) {
+        if (v !== e.target) v.pause();
+      });
+    }, true);
+  </script>
 </body>
 </html>

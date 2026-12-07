@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <script src="/consent.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Tarif vidéo UGC dès 110 € et community manager | Lindsey</title>
@@ -60,7 +61,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     function loadGA() {
-      if (window._gaLoaded) return;
+      if (!window.consentGranted || window._gaLoaded) return;
       window._gaLoaded = true;
       var s = document.createElement('script');
       s.async = true;
