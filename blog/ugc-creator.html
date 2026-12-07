@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <script src="/consent.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>UGC creator : c'est quoi et comment en trouver un ?</title>
@@ -92,7 +93,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     function loadGA() {
-      if (window._gaLoaded) return;
+      if (!window.consentGranted || window._gaLoaded) return;
       window._gaLoaded = true;
       var s = document.createElement('script');
       s.async = true;
@@ -264,7 +265,7 @@
     <p>
       Ma famille fait partie du décor, et c'est voulu. Pour Oral-B, j'ai filmé le brossage de dents des enfants, comme il se passe vraiment à la maison. Pour Kärcher, j'ai fait un <a href="/video-ugc-karcher.html">unboxing du nettoyeur de vitres</a>.    </p>
     <p>
-      Je travaille surtout la beauté, la skincare, la maison et le lifestyle. Vous pouvez voir toutes mes vidéos dans mon <a href="/portfolio.html">portfolio</a>.
+      Je travaille surtout la beauté, la skincare, la maison et le lifestyle. Vous pouvez voir toutes mes vidéos dans mon <a href="/portfolio.html">portfolio</a>. Mon offre est présentée sur la page d'accueil : <a href="/">créatrice UGC beauté et lifestyle en France</a>.
     </p>
 
     <div class="article-recap">
