@@ -421,4 +421,52 @@
     </video:video>
   </url>
 
+  <url>
+    <loc>https://www.lindsey-ugc.fr/video-ugc-cif-hiver.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.lindsey-ugc.fr/cif-hiver-couverture.jpg</video:thumbnail_loc>
+      <video:title>Vidéo UGC Cif, entretien de la maison en hiver | Lindsey créatrice UGC France</video:title>
+      <video:description>Vidéo UGC face cam par Lindsey sur un produit d'entretien Cif, pensée pour l'hiver. Contenu authentique ads ready pour TikTok et Instagram Reels.</video:description>
+      <video:content_loc>https://www.lindsey-ugc.fr/cif-hiver.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-05T00:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://www.lindsey-ugc.fr/video-ugc-pilipili.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.lindsey-ugc.fr/pilipili-couverture.jpg</video:thumbnail_loc>
+      <video:title>Vidéo UGC Pili Pili, jeu de société en famille | Lindsey créatrice UGC France</video:title>
+      <video:description>Vidéo UGC face cam par Lindsey sur le jeu de société Pili Pili, à jouer en famille. Contenu authentique ads ready pour TikTok et Instagram Reels.</video:description>
+      <video:content_loc>https://www.lindsey-ugc.fr/pilipili.mp4</video:content_loc>
+      <video:duration>68</video:duration>
+      <video:publication_date>2026-12-05T00:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+
+  <url>
+    <loc>https://www.lindsey-ugc.fr/video-ugc-fizzer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://www.lindsey-ugc.fr/fizzer-couverture.jpg</video:thumbnail_loc>
+      <video:title>Vidéo UGC FIZZER, application pour créer un album photo | Lindsey créatrice UGC France</video:title>
+      <video:description>Vidéo UGC par Lindsey sur FIZZER, une application pour créer un album photo : démonstration à l'écran, sous-titrée. Contenu ads ready pour TikTok et Instagram Reels.</video:description>
+      <video:content_loc>https://www.lindsey-ugc.fr/fizzer.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-05T00:00:00+01:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+
 </urlset>
